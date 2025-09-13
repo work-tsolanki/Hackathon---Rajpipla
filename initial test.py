@@ -1,7 +1,12 @@
 import requests
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+WEATHER_API_KEY = os.getenv("WEATHER_API_KEY")
 
 # Replace with your WeatherAPI key
-API_KEY = "337bbe2adaad42a2b9b52149251309"
+API_KEY = WEATHER_API_KEY
 BASE_URL = "http://api.weatherapi.com/v1"
 ENDPOINT = "/current.json"  # For current weather
 
