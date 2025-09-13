@@ -1,35 +1,72 @@
 import requests
 from dotenv import load_dotenv
 import os
+import json
 
 load_dotenv()
-WEATHER_API_KEY = os.getenv("WEATHER_API_KEY")
 
-# Replace with your WeatherAPI key
-API_KEY = WEATHER_API_KEY
-BASE_URL = "http://api.weatherapi.com/v1"
-ENDPOINT = "/current.json"  # For current weather
+def WeatherAPITest():
+    WEATHER_API_KEY = os.getenv("WEATHER_API_KEY")
 
-# Example: city for which you want the weather
-city = "21.864146, 73.509755"
+    # Replace with your WeatherAPI key
+    API_KEY = WEATHER_API_KEY
+    BASE_URL = "http://api.weatherapi.com/v1"
+    ENDPOINT = "/current.json"  # For current weather
 
-# Build the full URL
-url = f"{BASE_URL}{ENDPOINT}?key={API_KEY}&q={city}"
+    # Example: city for which you want the weather
+    city = "21.864146, 73.509755"
 
-try:
-    # Make the GET request
-    response = requests.get(url)
-    response.raise_for_status()  # Raise error for bad status codes
+    # Build the full URL
+    url = f"{BASE_URL}{ENDPOINT}?key={API_KEY}&q={city}"
 
-    # Parse JSON response
-    data = response.json()
+    try:
+        # Make the GET request
+        response = requests.get(url)
+        response.raise_for_status()  # Raise error for bad status codes
 
-    # Extract some info
-    location = data['location']['name']
-    temp_c = data['current']['temp_c']
-    condition = data['current']['condition']['text']
+        # Parse JSON response
+        data = response.json()
 
-    print(f"Weather in {location}: {temp_c}°C, {condition}")
+        # Extract some info
+        location = data['location']['name']
+        temp_c = data['current']['temp_c']
+        condition = data['current']['condition']['text']
 
-except requests.exceptions.RequestException as e:
-    print(f"Error fetching data: {e}")
+        print(f"Weather in {location}: {temp_c}°C, {condition}")
+
+    except requests.exceptions.RequestException as e:
+        print(f"Error fetching data: {e}")
+
+
+def GeminiAPITest():
+
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+    headers = {
+        "Content-Type": "application/json",
+        "X-goog-api-key": GEMINI_API_KEY
+    }
+    data = {
+        "contents": [
+            {
+                "parts": [
+                    {"text": "I need help for Rajpipla Palace History"}
+                ]
+            }
+        ]
+    }
+
+    response = requests.post(url, headers=headers, data=json.dumps(data))
+
+    # Print the raw response
+    print(response.status_code)
+    print(response.text)
+
+    # Optionally parse and print the model's reply
+    if response.ok:
+        result = response.json()
+        # The reply text is usually found at:
+        reply = result["candidates"][0]["content"]["parts"][0]["text"]
+        print("Model reply:", reply)
+
+GeminiAPITest()
