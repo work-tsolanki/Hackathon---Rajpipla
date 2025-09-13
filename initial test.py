@@ -5,7 +5,36 @@ import json
 
 load_dotenv()
 
+def GooglePlaceAPITest():
+
+    GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+
+    API_KEY = GOOGLE_API_KEY
+    latitude = 21.864146
+    longitude = 73.509755
+    radius = 1500  # in meters
+    keyword = "foodcourt"
+
+    url = (
+        f"https://maps.googleapis.com/maps/api/place/nearbysearch/json"
+        f"?location={latitude},{longitude}&radius={radius}&keyword={keyword}&key={API_KEY}"
+    )
+
+    response = requests.get(url)
+    data = response.json()
+
+    if data.get("results"):
+        for place in data["results"]:
+            name = place.get("name")
+            address = place.get("vicinity")
+            rating = place.get("rating", "N/A")
+            print(f"{name} | {address} | Rating: {rating}")
+    else:
+        print("No food courts found.")
+
+
 def WeatherAPITest():
+
     WEATHER_API_KEY = os.getenv("WEATHER_API_KEY")
 
     # Replace with your WeatherAPI key
@@ -69,4 +98,4 @@ def GeminiAPITest():
         reply = result["candidates"][0]["content"]["parts"][0]["text"]
         print("Model reply:", reply)
 
-GeminiAPITest()
+GoogleAPITest()
