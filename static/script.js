@@ -509,3 +509,26 @@ function filterGallery(category) {
     }
   });
 }
+
+/* Weather API Call */
+
+async function updateWeather() {
+  try {
+    const res = await fetch("/weather"); // Calls your Flask API
+    const data = await res.json();
+
+    if (data.error) throw new Error(data.error);
+
+    document.getElementById("weather-text").textContent =
+      `${data.city}: ${data.temperature}°C`;
+    document.getElementById(
+      "weather-icon"
+    ).src = `https://openweathermap.org/img/wn/02d.png`;
+    document.getElementById("weather-icon").alt = data.description;
+  } catch (err) {
+    console.error(err);
+    document.getElementById("weather-text").textContent = "Weather unavailable";
+  }
+}
+
+updateWeather();
