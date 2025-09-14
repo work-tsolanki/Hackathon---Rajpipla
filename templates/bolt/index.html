@@ -21,7 +21,7 @@
       referrerpolicy="no-referrer"
     />
     <!-- Single-file CSS (royal theme) -->
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   </head>
   <body>
     <!-- NAV -->
@@ -90,7 +90,7 @@
       <!-- 🎥 Background Video -->
       <video autoplay muted loop playsinline class="hero-bg-video">
         <source
-          src="./exterior&interior/Rajpipla Palace.mp4"
+          src="{{ url_for('static', filename='exterior_interior/Rajpipla_Palace.mp4') }}"
           type="video/mp4"
         />
         Your browser does not support the video tag.
@@ -803,6 +803,6 @@
 
     <!-- JS -->
     ,
-    <script src="./script.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
   </body>
 </html>
