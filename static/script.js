@@ -531,4 +531,68 @@ async function updateWeather() {
   }
 }
 
+/* Google Places API Call */
+
+async function openPopup(type) {
+  const popup = document.getElementById("popup");
+  const popupGrid = document.getElementById("popup-grid");
+  const popupTitle = document.getElementById("popup-title");
+
+  popupTitle.textContent = type === "food" ? "Nearby Food Courts" : "Details";
+  popupGrid.innerHTML = "<p>Loading...</p>";
+  popup.style.display = "flex";
+
+  if (type === "food") {
+    try {
+      const res = await fetch("/places"); 
+      const data = await res.json();
+
+      console.log("Places API Data:", data);
+
+      if (!data.places || data.places.length === 0) {
+        popupGrid.innerHTML = "<p>No food courts found.</p>";
+        return;
+      }
+
+      popupGrid.innerHTML = "";
+
+      data.places.forEach((place) => {
+        let photoUrl = place.photo_url;
+
+        // Use static image if photo URL contains "No+Image"
+        if (photoUrl && photoUrl.includes("text=No+Image")) {
+          photoUrl = "/static/no_image_icon.png"; // your local static image
+        }
+
+        const card = document.createElement("div");
+        card.className = "sub-card";
+        card.style.cursor = "pointer";
+
+        // On click, open Google Maps location using full maps_url from backend
+        card.onclick = () => {
+          if (place.maps_url) {
+            window.open(place.maps_url, "_blank");
+          }
+        };
+
+        card.innerHTML = `
+          <img src="${photoUrl}" alt="${place.name}">
+          <p><strong>${place.name}</strong><br>${place.address || ''}<br>
+          ⭐ ${place.rating || 'N/A'}</p>
+        `;
+        popupGrid.appendChild(card);
+      });
+    } catch (err) {
+      console.error(err);
+      popupGrid.innerHTML = "<p>Unable to load food courts.</p>";
+    }
+  }
+}
+
+// Close popup
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+
 updateWeather();

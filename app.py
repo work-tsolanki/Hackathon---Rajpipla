@@ -44,7 +44,7 @@ def google_places():
     latitude = 21.864146
     longitude = 73.509755
     radius = 1500  # in meters
-    keyword = "foodcourt"
+    keyword = ["foodcourt", "restaurant", "fast food restaurants"]
 
     url = (
         f"https://maps.googleapis.com/maps/api/place/nearbysearch/json"
@@ -59,14 +59,35 @@ def google_places():
         places = []
         if data.get("results"):
             for place in data["results"]:
+                # Extract photo reference if available
+                photo_reference = None
+                if place.get("photos"):
+                    photo_reference = place["photos"][0].get("photo_reference")
+
+                # Construct photo URL
+                photo_url = (
+                    f"https://maps.googleapis.com/maps/api/place/photo?maxwidth=200&photoreference={photo_reference}&key={GOOGLE_API_KEY}"
+                    if photo_reference else "https://via.placeholder.com/200x120?text=No+Image"
+                )
+
+                # Extract location
+                loc = place.get("geometry", {}).get("location", {})
+                lat = loc.get("lat")
+                lng = loc.get("lng")
+                maps_url = f"https://www.google.com/maps/search/?api=1&query={lat},{lng}" if lat and lng else ""
+
                 places.append({
                     "name": place.get("name"),
                     "address": place.get("vicinity"),
-                    "rating": place.get("rating", "N/A")
+                    "rating": place.get("rating", "N/A"),
+                    "photo_url": photo_url,
+                    "maps_url": maps_url  # send full maps URL to frontend
                 })
+
         return jsonify({"places": places})
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
 
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=False)
