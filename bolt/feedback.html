@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Feedback — Add Image, Title & Description</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --card: #f7f7f7;
+        --muted: #444;
+        --accent: #4fd1c5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Inter, Segoe UI, Helvetica, Arial;
+        margin: 0;
+        background: var(--bg);
+        color: #000;
+        min-height: 100vh;
+        padding: 32px;
+      }
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 18px;
+        font-size: 24px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 20px;
+      }
+      @media (max-width: 880px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .right {
+          order: -1;
+        }
+      }
+      .card {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        background: #fff;
+        color: #000;
+        resize: vertical;
+      }
+      textarea {
+        min-height: 100px;
+      }
+      .file-drop {
+        border: 2px dashed #ccc;
+        padding: 12px;
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        color: #444;
+        background: #fff;
+      }
+      .preview {
+        display: block;
+        margin-top: 12px;
+        max-width: 100%;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 0;
+        cursor: pointer;
+        background: var(--accent);
+        color: #022;
+        font-weight: 600;
+      }
+      .btn.secondary {
+        background: #fff;
+        border: 1px solid #ccc;
+        color: #444;
+      }
+      .controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 12px;
+      }
+      .feedback-list {
+        display: grid;
+        gap: 14px;
+      }
+      .feedback-card {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 12px;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid #eee;
+      }
+      .feedback-card img {
+        width: 110px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .meta {
+        flex: 1;
+      }
+      .meta h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        color: #000;
+      }
+      .meta p {
+        margin: 0;
+        color: #333;
+        font-size: 14px;
+      }
+      .meta .time {
+        font-size: 12px;
+        color: #666;
+        margin-top: 6px;
+      }
+      .card-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .small {
+        font-size: 12px;
+        padding: 6px 8px;
+        border-radius: 8px;
+      }
+      .empty {
+        color: #666;
+        text-align: center;
+        padding: 24px;
+      }
+      footer {
+        margin-top: 18px;
+        color: #666;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(15, 21, 48, 0.88),
+          rgba(122, 18, 33, 0.88)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 24px;
+        z-index: 1100;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(6px);
+      }
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .logo {
+        display: flex;
+        flex-direction: column;
+        color: var(--gold);
+        font-family: "Playfair Display", serif;
+        line-height: 1;
+      }
+      .logo h1 {
+        font-size: 18px;
+        letter-spacing: 0.6px;
+        margin: 0;
+      }
+      .logo p {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.85);
+        margin-top: 2px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.92);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 8px 10px;
+        border-radius: 8px;
+        transition: var(--transition);
+      }
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--gold);
+      }
+      .language-dropdown {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--ivory);
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      /* NAV mobile toggle */
+      .nav-toggle {
+        display: none;
+        cursor: pointer;
+        border-radius: 8px;
+        padding: 8px;
+      }
+      .nav-toggle .bar {
+        width: 22px;
+        height: 2px;
+        background: var(--ivory);
+        display: block;
+        margin: 4px 0;
+        transition: var(--transition);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar" role="navigation" aria-label="Main Navigation">
+      <div class="nav-left">
+        <div class="logo" aria-hidden>
+          <h1>Rajpipla Palace</h1>
+          <p>Preserving Royal Heritage</p>
+        </div>
+      </div>
+
+      <div class="nav-links" aria-hidden>
+        <a href="index1.html" data-translate="nav.home">Home</a>
+        <a href="index1.html" data-translate="nav.history">History</a>
+
+        <a href="index1.html" data-translate="nav.palace">Palace</a>
+
+        <a href="index1.html" data-translate="nav.contact">Contact</a>
+        <a href="feedback.html" data-translate="nav.contact">Feedback</a>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+        <span class="bar"></span><span class="bar"></span
+        ><span class="bar"></span>
+      </button>
+    </nav>
+
+    <!-- mobile nav -->
+    <div class="nav-mobile" id="nav-mobile" aria-hidden>
+      <a href="index1.html" data-translate="nav.home">Home</a>
+      <a href="index1.html" data-translate="nav.history">History</a>
+
+      <a href="index1.html" data-translate="nav.palace">Palace</a>
+
+      <a href="index1.html" data-translate="nav.contact">Contact</a>
+      <a href="feedback.html" data-translate="nav.contact">Feedback</a>
+      <div style="margin-top: 14px"></div>
+    </div>
+    <div class="container">
+      <br />
+      <br />
+      <h1>Feedback — Add Image, Title & Description</h1>
+      <div class="grid">
+        <div class="card left">
+          <form id="feedbackForm">
+            <label for="title">Title</label>
+            <input
+              id="title"
+              name="title"
+              type="text"
+              placeholder="Enter short title"
+              required
+            />
+
+            <label for="description" style="margin-top: 12px"
+              >Description</label
+            >
+            <textarea
+              id="description"
+              name="description"
+              placeholder="Write feedback or a short message"
+              required
+            ></textarea>
+
+            <label style="margin-top: 12px">Image</label>
+            <div id="fileDrop" class="file-drop" tabindex="0">
+              <div id="fileDropText">
+                Click or drop an image here (jpg, png, GIF) — max 3MB
+              </div>
+              <input
+                id="imageInput"
+                type="file"
+                accept="image/*"
+                style="display: none"
+              />
+              <img
+                id="imgPreview"
+                class="preview"
+                alt=""
+                style="display: none"
+              />
+            </div>
+
+            <div class="controls">
+              <button type="submit" class="btn">Add Feedback</button>
+              <button type="button" id="clearBtn" class="btn secondary small">
+                Clear
+              </button>
+              <button type="button" id="exportBtn" class="btn secondary small">
+                Export JSON
+              </button>
+            </div>
+          </form>
+          <footer>
+            Feedback saves locally in your browser (localStorage). You can
+            export the feedback as JSON.
+          </footer>
+        </div>
+
+        <div class="card right">
+          <h2 style="margin-top: 0">Submitted Feedback</h2>
+          <div id="feedbackList" class="feedback-list">
+            <div id="empty" class="empty">
+              No feedback yet — add one on the left.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Simple feedback app: image preview, localStorage save, export
+      const form = document.getElementById("feedbackForm");
+      const imageInput = document.getElementById("imageInput");
+      const imgPreview = document.getElementById("imgPreview");
+      const fileDrop = document.getElementById("fileDrop");
+      const fileDropText = document.getElementById("fileDropText");
+      const feedbackList = document.getElementById("feedbackList");
+      const empty = document.getElementById("empty");
+      const clearBtn = document.getElementById("clearBtn");
+      const exportBtn = document.getElementById("exportBtn");
+
+      let currentImageData = null;
+      const STORAGE_KEY = "feedback_entries_v1";
+
+      function readFileAsDataURL(file) {
+        return new Promise((res, rej) => {
+          const reader = new FileReader();
+          reader.onload = () => res(reader.result);
+          reader.onerror = () => rej(new Error("Failed to read file"));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Drag & drop & click
+      fileDrop.addEventListener("click", () => imageInput.click());
+      fileDrop.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") imageInput.click();
+      });
+
+      fileDrop.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        fileDrop.style.borderColor = "#4fd1c5";
+      });
+      fileDrop.addEventListener("dragleave", (e) => {
+        fileDrop.style.borderColor = "";
+      });
+      fileDrop.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        fileDrop.style.borderColor = "";
+        const f = e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) await handleFile(f);
+      });
+
+      imageInput.addEventListener("change", async () => {
+        const f = imageInput.files && imageInput.files[0];
+        if (f) await handleFile(f);
+      });
+
+      async function handleFile(file) {
+        if (!file.type.startsWith("image/")) {
+          alert("Please select an image file");
+          return;
+        }
+        if (file.size > 3 * 1024 * 1024) {
+          alert("Image too large (max 3MB)");
+          return;
+        }
+        try {
+          const data = await readFileAsDataURL(file);
+          currentImageData = data;
+          imgPreview.src = data;
+          imgPreview.style.display = "block";
+          fileDropText.style.display = "none";
+        } catch (err) {
+          console.error(err);
+          alert("Could not read image");
+        }
+      }
+
+      function loadEntries() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveEntries(entries) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      }
+
+      function renderEntries() {
+        const entries = loadEntries();
+        feedbackList.innerHTML = "";
+        if (entries.length === 0) {
+          feedbackList.appendChild(empty);
+          return;
+        }
+        entries
+          .slice()
+          .reverse()
+          .forEach((entry, idx) => {
+            const card = document.createElement("div");
+            card.className = "feedback-card card";
+            const img = document.createElement("img");
+            img.src =
+              entry.image ||
+              'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"></svg>';
+            img.alt = entry.title || "feedback image";
+            const meta = document.createElement("div");
+            meta.className = "meta";
+            const h3 = document.createElement("h3");
+            h3.textContent = entry.title || "(no title)";
+            const p = document.createElement("p");
+            p.textContent = entry.description || "";
+            const time = document.createElement("div");
+            time.className = "time";
+            time.textContent = new Date(entry.time).toLocaleString();
+            meta.appendChild(h3);
+            meta.appendChild(p);
+            meta.appendChild(time);
+            const actions = document.createElement("div");
+            actions.className = "card-actions";
+            const del = document.createElement("button");
+            del.className = "small btn secondary";
+            del.textContent = "Delete";
+            del.addEventListener("click", () => {
+              deleteEntry(entry.id);
+            });
+            actions.appendChild(del);
+            card.appendChild(img);
+            card.appendChild(meta);
+            card.appendChild(actions);
+            feedbackList.appendChild(card);
+          });
+      }
+
+      function deleteEntry(id) {
+        const entries = loadEntries().filter((e) => e.id !== id);
+        saveEntries(entries);
+        renderEntries();
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const title = document.getElementById("title").value.trim();
+        const description = document.getElementById("description").value.trim();
+        if (!title || !description) {
+          alert("Please provide title and description");
+          return;
+        }
+        const entries = loadEntries();
+        const newEntry = {
+          id: Date.now() + Math.floor(Math.random() * 999),
+          title,
+          description,
+          image: currentImageData,
+          time: new Date().toISOString(),
+        };
+        entries.push(newEntry);
+        saveEntries(entries);
+        form.reset();
+        currentImageData = null;
+        imgPreview.style.display = "none";
+        fileDropText.style.display = "block";
+        renderEntries();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        if (confirm("Clear the form?")) {
+          form.reset();
+          currentImageData = null;
+          imgPreview.style.display = "none";
+          fileDropText.style.display = "block";
+        }
+      });
+
+      exportBtn.addEventListener("click", () => {
+        const entries = loadEntries();
+        const blob = new Blob([JSON.stringify(entries, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback_export.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      // initialize
+      renderEntries();
+
+      // NAV tbar
+      // Basic helpers
+      const $ = (sel) => document.querySelector(sel);
+
+      // Update year
+      document.getElementById("yearLabel").textContent =
+        new Date().getFullYear();
+
+      /* NAV MOBILE TOGGLE */
+      const navToggle = $("#nav-toggle");
+      const navMobile = $("#nav-mobile");
+      navToggle &&
+        navToggle.addEventListener("click", () => {
+          navMobile.classList.toggle("show");
+          navToggle.classList.toggle("open");
+        });
+      // close mobile nav when a link is clicked
+      navMobile &&
+        navMobile.addEventListener("click", (e) => {
+          if (e.target.tagName === "A") navMobile.classList.remove("show");
+        });
+
+      /* LIGHTBOX */
+      function openLightbox(el) {
+        let src =
+          el.dataset && el.dataset.src
+            ? el.dataset.src
+            : el.getAttribute
+            ? el.getAttribute("data-src")
+            : null;
+        if (!src) {
+          const img = el.querySelector("img");
+          src = img ? img.src : null;
+        }
+        if (!src) return;
+        const lb = $("#lightbox");
+        const lbImg = $("#lightbox-img");
+        lbImg.src = src;
+        lb.style.display = "flex";
+        lb.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+      function closeLightbox() {
+        const lb = $("#lightbox");
+        lb.style.display = "none";
+        lb.setAttribute("aria-hidden", "true");
+        $("#lightbox-img").src = "";
+        document.body.style.overflow = "";
+      }
+      // close on esc or background click
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+      $("#lightbox") &&
+        $("#lightbox").addEventListener("click", (e) => {
+          if (e.target.id === "lightbox") closeLightbox();
+        });
+
+      /* SCROLL ANIMATION using IntersectionObserver */
+      const appearEls = document.querySelectorAll(
+        ".fade-in, .stagger, .gallery-item, .museum-item, .history-card, .palace-detail, .modern-card, .fac-card, .contact-detail, .form-card"
+      );
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              // if staggered, delay a little
+              if (entry.target.classList.contains("stagger")) {
+                entry.target.style.transitionDelay =
+                  Array.from(document.querySelectorAll(".stagger")).indexOf(
+                    entry.target
+                  ) *
+                    80 +
+                  "ms";
+              }
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      appearEls.forEach((el) => io.observe(el));
+
+      /* CONTACT FORM (local simulation) */
+      const contactForm = $("#contact-form");
+      const toast = $("#toast");
+      function showToast(msg, time = 3000) {
+        toast.textContent = msg;
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.opacity = "1";
+        }, 10);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          setTimeout(() => (toast.style.display = "none"), 350);
+        }, time);
+      }
+      function resetForm() {
+        contactForm.reset();
+        showToast("Form reset");
+      }
+
+      if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = contactForm.name.value.trim();
+          const email = contactForm.email.value.trim();
+          const message = contactForm.message.value.trim();
+          if (!name || !email || !message) {
+            showToast("Please fill all fields");
+            return;
+          }
+          // Simulate send:
+          showToast("Message sent — thank you!");
+          contactForm.reset();
+        });
+      }
+
+      /* LANGUAGE SWITCH — simple dictionary */
+      const translations = {
+        en: {
+          "nav.home": "Home",
+          "nav.history": "History",
+          "nav.modern": "Modern Times",
+          "nav.palace": "Palace",
+          "nav.museum": "Museum",
+          "nav.facilities": "Facilities",
+          "nav.contact": "Contact",
+          "hero.title": "Rajpipla State & Rajvant Palace",
+          "hero.subtitle": "A Royal Legacy Since 1340",
+          "hero.cta": "Explore Heritage",
+          "history.title": "History of Rajpipla State",
+          "history.subtitle":
+            "Stories, rulers and the legacy through centuries",
+          "history.established":
+            "Established in 1340, Rajpipla State was ruled by the Gohil Rajput dynasty for over 600 years.",
+          "history.dynasty":
+            "The largest state of Rewa Kantha Agency, second only to Baroda in importance and grandeur.",
+          "history.resistance":
+            "Resisted Sultans, Mughals, Gaekwads and British while preserving culture and dignity.",
+          "history.merger":
+            "Merged with the Indian Union on 10 June 1948, ending princely rule but preserving heritage.",
+          "modern.title": "Modern Times",
+          "modern.subtitle": "How the palace adapted to modernity",
+          "modern.reforms.title": "Royal Reforms",
+          "modern.reforms.desc":
+            "Maharaja Vijaysinhji introduced progressive reforms and modern infrastructure to the state.",
+          "modern.aerodrome.title": "Aerodrome (1920s)",
+          "modern.aerodrome.desc":
+            "An aerodrome near Karjan River showcased the state's forward thinking approach.",
+          "modern.revival.title": "Airport Revival (2018)",
+          "modern.revival.desc":
+            "After the Statue of Unity, Rajpipla Airport was revived, connecting heritage to tourism.",
+          "palace.title": "Rajvant Palace",
+          "palace.subtitle": "Architecture, interiors and the sprawling estate",
+          "palace.built.title": "Built in 1915",
+          "palace.built.desc":
+            "The magnificent 7-acre Vijayraj Palace Complex stands as a testament to royal grandeur and architectural excellence.",
+          "palace.architecture.title": "European Mansion Style",
+          "palace.architecture.desc":
+            "Romanesque dome, Classical columns, Greek capitals and Gothic arches blend beautifully here.",
+          "palace.interiors.title": "Royal Interiors",
+          "palace.interiors.desc":
+            "Original furniture and museum rooms preserve the authentic royal lifestyle and cultural heritage.",
+          "museum.title": "Museum Collection",
+          "museum.subtitle": "Discover priceless artifacts and treasures",
+          "museum.trophies": "Royal Trophies",
+          "museum.mirrors": "Antique Mirrors",
+          "museum.portraits": "Royal Portraits",
+          "museum.textiles": "Royal Textiles",
+          "museum.ceramics": "Glass & Ceramics",
+          "museum.animals": "Hunting Collection",
+          "facilities.title": "Palace Facilities",
+          "facilities.subtitle": "Modern comforts in a royal setting",
+          "facilities.service": "24h Service",
+          "facilities.pool": "Swimming Pool",
+          "facilities.games": "Indoor/Outdoor Games",
+          "facilities.laundry": "Laundry Service",
+          "facilities.rental": "Car Rental",
+          "facilities.parking": "Safe Parking",
+          "facilities.cards": "Credit Cards",
+          "facilities.security": "Security",
+          "contact.title": "Contact & Location",
+          "contact.address.title": "Address",
+          "contact.address.text":
+            "Vijay Palace, Rajpipla - 393 145\\nDist. Narmada (Gujarat), India",
+          "contact.phone.title": "Phone",
+          "contact.email.title": "Email",
+          "contact.checkout.title": "Check-out Time",
+          "contact.checkout.time": "10:00 AM",
+          "contact.form.name": "Your Name",
+          "contact.form.email": "Your Email",
+          "contact.form.message": "Your Message",
+          "contact.form.submit": "Send Message",
+          "contact.form.reset": "Reset",
+          "footer.palace": "Rajvant Palace",
+          "footer.tagline": "Preserving Royal Heritage Since 1340",
+        },
+        hi: {
+          "nav.home": "होम",
+          "nav.history": "इतिहास",
+          "nav.modern": "आधुनिक समय",
+          "nav.palace": "महल",
+          "nav.museum": "संग्रहालय",
+          "nav.facilities": "सुविधाएँ",
+          "nav.contact": "संपर्क",
+          "hero.title": "राजपिपला राज्य और राजवंत महल",
+          "hero.subtitle": "1340 से शाही विरासत",
+          "hero.cta": "विरासत देखें",
+          "history.title": "राजपिपला राज्य का इतिहास",
+          "history.subtitle": "कहानियाँ, शासक और विरासत",
+          "history.established":
+            "1340 में स्थापित, राजपिपला राज्य पर गोहिल राजपूत वंश ने 600 से अधिक वर्षों तक शासन किया।",
+          "history.dynasty":
+            "रीवा कान्ठा एजेंसी का सबसे बड़ा राज्य, बारोडा के बाद दूसरा सबसे महत्वपूर्ण।",
+          "history.resistance":
+            "सुल्तानों, मुगल, गैवकवाड और अंग्रेजों का साहसपूर्वक सामना किया।",
+          "history.merger":
+            "10 जून 1948 को भारतीय संघ में विलय, शाही शासन का अंत पर विरासत संरक्षित रही।",
+          "modern.title": "आधुनिक समय",
+          "modern.subtitle": "कैसे महल ने आधुनिकता अपनाई",
+          "modern.reforms.title": "शाही सुधार",
+          "modern.reforms.desc":
+            "महाराजा विजयसिंहजी ने प्रगतिशील सुधार और आधुनिक अवसंरचना शुरू की।",
+          "modern.aerodrome.title": "हवाई पट्टी (1920s)",
+          "modern.aerodrome.desc":
+            "कर्जन नदी के पास एक हवाई पट्टी जो राज्य की आगे की सोच दिखाती है।",
+          "modern.revival.title": "एयरपोर्ट पुनरुद्धार (2018)",
+          "modern.revival.desc":
+            "स्टैच्यू ऑफ यूनिटी के बाद राजपिपला एयरपोर्ट पुनर्जीवित हुआ।",
+          "palace.title": "राजवंत महल",
+          "palace.subtitle": "वास्तुकला, अंदरूनी और विस्तृत एस्टेट",
+          "palace.built.title": "1915 में निर्मित",
+          "palace.built.desc":
+            "विशाल विजयराज महल परिसर शाही भव्यता का प्रतीक है।",
+          "palace.architecture.title": "यूरोपीय शैली",
+          "palace.architecture.desc":
+            "रोमनस्क गुंबद, क्लासिकल स्तंभ और गोथिक मेहराब का संयोजन।",
+          "palace.interiors.title": "शाही आंतरिक",
+          "palace.interiors.desc":
+            "मूल फर्नीचर और संग्रहालय कक्ष शाही जीवनशैली को संरक्षित करते हैं।",
+          "museum.title": "संग्रहालय संग्रह",
+          "museum.subtitle": "अमूल्य कलाकृतियाँ और खज़ाने खोजें",
+          "museum.trophies": "शाही ट्रॉफी",
+          "museum.mirrors": "प्राचीन दर्पण",
+          "museum.portraits": "शाही चित्र",
+          "museum.textiles": "शाही वस्त्र",
+          "facilities.title": "महल सुविधाएँ",
+          "facilities.subtitle": "शाही वातावरण में आधुनिक सुविधाएँ",
+          "facilities.service": "24 घंटे सेवा",
+          "facilities.pool": "स्विमिंग पूल",
+          "facilities.games": "इनडोर/आउटडोर खेल",
+          "facilities.laundry": "लॉन्ड्री सेवा",
+          "facilities.rental": "कार रेंटल",
+          "facilities.parking": "सुरक्षित पार्किंग",
+          "facilities.cards": "क्रेडिट कार्ड",
+          "facilities.security": "सुरक्षा",
+          "contact.title": "संपर्क और स्थान",
+          "contact.address.title": "पता",
+          "contact.address.text":
+            "विजय पैलेस, राजपिपला - 393 145\\nजिला: नरमदा (गुजरात), भारत",
+          "contact.phone.title": "फोन",
+          "contact.email.title": "ईमेल",
+          "contact.checkout.title": "चेक-आउट समय",
+          "contact.checkout.time": "10:00 पूर्वाह्न",
+          "contact.form.name": "आपका नाम",
+          "contact.form.email": "आपका ईमेल",
+          "contact.form.message": "अपना संदेश",
+          "contact.form.submit": "संदेश भेजें",
+          "contact.form.reset": "रीसेट",
+          "footer.palace": "राजवंत महल",
+          "footer.tagline": "1340 से शाही विरासत का संरक्षण",
+        },
+        gu: {
+          "nav.home": "મુખ્ય પૃષ્ઠ",
+          "nav.history": "ઇતિહાસ",
+          "nav.modern": "આધુનિક સમય",
+          "nav.palace": "મહેલ",
+          "nav.museum": "સંગ્રહાલય",
+          "nav.facilities": "સુવિધાઓ",
+          "nav.contact": "સંપર્ક",
+          "hero.title": "રાજપીપલા રાજ્ય અને રાજવંત મહેલ",
+          "hero.subtitle": "1340 થી શાહી વારસો",
+          "hero.cta": "વારસો જુઓ",
+          "history.title": "રાજપીપલા રાજ્યનો ઇતિહાસ",
+          "history.subtitle": "કથાઓ, શાસકો અને વારસો",
+          "history.established":
+            "1340 માં સ્થપિત રાજપીપલા રાજ્ય પર ગોહિલ રાજપુત વંશે 600 થી વધુ વર્ષ શાસન કર્યું.",
+          "history.dynasty":
+            "રીવા কান્તھا એજન્સીના સૌથી મોટા રાજ્ય, બરોડાના પછી મહત્વમાં બીજુ.",
+          "history.resistance":
+            "સુલ્તાનો, મુકલ, ગાયકવાડ અને બ્રિટિશનો સામનો કર્યું અને સંસ્કૃતિ સાચવી.",
+          "history.merger":
+            "10 જૂન 1948ે ભારતીય યુનિયન સાથે વિલય, શાહી શાસનનો અંત થયો.",
+          "modern.title": "આધુનિક સમય",
+          "modern.subtitle": "મહેલે કેવી રીતે આધુનિકતા અપનાવી",
+          "modern.reforms.title": "શાહી સુધારા",
+          "modern.reforms.desc":
+            "મહારાજા વિજયસિંહજી દ્વારા પ્રગતિશીલ સુધારા અને આધુનિક ઢાંચા લાવ્યા.",
+          "modern.aerodrome.title": "એરોડ્રોમ (1920s)",
+          "modern.aerodrome.desc":
+            "કારજન નદીની નજીક બનાવાયેલ એરોડ્રોમથી રાજ્યની આગળની દૃષ્ટિ દેખાય છે.",
+          "modern.revival.title": "એરપોર્ટ પુનર્જીવિત (2018)",
+          "modern.revival.desc":
+            "સ્ટેચ્યૂ ઓફ યુનિટી બાદ રાજપીપલા એરપોર્ટ પુનર્જીવિત થયો.",
+          "palace.title": "રાજવંત મહેલ",
+          "palace.subtitle": "સ્થાપત્ય, આંતરિક અને વિસ્તારેલા આસપાસ",
+          "palace.built.title": "1915 માં નિર્મિત",
+          "palace.built.desc":
+            "વિજયરાજ મહેલ 7 એકર વિસ્તાર પ્રભાવી ભવ્યતાનો પ્રતીક છે.",
+          "palace.architecture.title": "યુરોપિયન મકાન શૈલી",
+          "palace.architecture.desc":
+            "રોમેનેસ્ક ગુંબડ, ક્લાસિકલ કૉલમ અને ગોથિક આર્ચનું સુમેળ.",
+          "palace.interiors.title": "શાહી આંતરિક",
+          "palace.interiors.desc":
+            "મૂળ ફર્નિશિંગ અને મ્યુઝિયમ રૂમ શાહી જીવનશૈલી જાળવે છે.",
+          "museum.title": "સંગ્રહાલય",
+          "museum.subtitle": "અમૂલ્ય નૈવેદ્ય અને ધનરાશિ શોધો",
+          "museum.trophies": "શાહી ટ્રોફી",
+          "museum.mirrors": "એન્ટીક દર્પણ",
+          "museum.portraits": "શાહી પોટ્રેઇટ",
+          "museum.textiles": "શાહી કાપડ",
+          "facilities.title": "મહેલ સુવિધાઓ",
+          "facilities.subtitle": "શાહી સેટિંગમાં આધુનિક સુવિધાઓ",
+          "facilities.service": "24 કલાક સેવા",
+          "facilities.pool": "સ્વિમિંગ પૂલ",
+          "facilities.games": "ઇન્ડોર/આઉટડોર રમતો",
+          "facilities.laundry": "લૉન્ડ્રિ સેવા",
+          "facilities.rental": "કાર રેંટલ",
+          "facilities.parking": "સુરક્ષિત પાર્કિંગ",
+          "facilities.cards": "ક્રેડિટ કાર્ડ",
+          "facilities.security": "સુરક્ષા",
+          "contact.title": "સંપર્ક અને સ્થાન",
+          "contact.address.title": "સરનામું",
+          "contact.address.text":
+            "વિજય પેલેસ, રાજપીપલા - 393 145\\nજિલ્લો: નર્મદા (ગુજરાત), ભારત",
+          "contact.phone.title": "ફોન",
+          "contact.email.title": "ઇમેલ",
+          "contact.checkout.title": "ચેક-આઉટ સમય",
+          "contact.checkout.time": "10:00 AM",
+          "contact.form.name": "તમારું નામ",
+          "contact.form.email": "તમારું ઈમેલ",
+          "contact.form.message": "તમારો સંદેશ",
+          "contact.form.submit": "સંદેશ મોકલો",
+          "contact.form.reset": "રીસેટ",
+          "footer.palace": "રાજવંત મહેલ",
+          "footer.tagline": "1340 થી શાહી વારસો",
+        },
+      };
+
+      function applyTranslations(lang) {
+        document.querySelectorAll("[data-translate]").forEach((el) => {
+          const key = el.getAttribute("data-translate");
+          const dict =
+            translations[lang] && translations[lang][key]
+              ? translations[lang][key]
+              : null;
+          if (dict) {
+            if (
+              el.tagName === "INPUT" ||
+              el.tagName === "TEXTAREA" ||
+              el.tagName === "SELECT"
+            ) {
+              el.placeholder = dict;
+            } else {
+              el.textContent = dict;
+            }
+          }
+        });
+      }
+
+      // wired to both selects
+      const langSelect = $("#language-select");
+      const langSelectMobile = $("#language-select-mobile");
+      function onLangChange(e) {
+        const lang = e.target.value || "en";
+        applyTranslations(lang);
+        // sync both selects
+        if (langSelect) langSelect.value = lang;
+        if (langSelectMobile) langSelectMobile.value = lang;
+      }
+      if (langSelect) langSelect.addEventListener("change", onLangChange);
+      if (langSelectMobile)
+        langSelectMobile.addEventListener("change", onLangChange);
+
+      // default language
+      applyTranslations("en");
+
+      /* Smooth scroll offset fix for fixed navbar */
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", function (e) {
+          const targetId = this.getAttribute("href").slice(1);
+          const target = document.getElementById(targetId);
+          if (target) {
+            e.preventDefault();
+            const top =
+              target.getBoundingClientRect().top + window.scrollY - 72; // navbar height
+            window.scrollTo({ top, behavior: "smooth" });
+            // hide mobile nav on click
+            navMobile && navMobile.classList.remove("show");
+          }
+        });
+      });
+
+      /* Accessibility: focus outlines for keyboard users */
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Tab") document.body.classList.add("show-focus");
+      });
+
+      /* Prevent layout shift for images: simple preload class */
+      window.addEventListener("load", () => {
+        document
+          .querySelectorAll("img")
+          .forEach((img) => (img.loading = "eager"));
+      });
+
+      // script.js - functionality for gallery: filter, lightbox, keyboard nav
+      (function () {
+        const gallery = document.getElementById("gallery");
+        const items = Array.from(document.querySelectorAll(".gallery-item"));
+        const filters = document.querySelectorAll(".filter-btn");
+
+        // Lightbox elements
+        const lb = document.getElementById("lightbox");
+        const lbImage = document.getElementById("lbImage");
+        const lbCaption = document.getElementById("lbCaption");
+        const lbClose = document.getElementById("lbClose");
+        const lbPrev = document.getElementById("lbPrev");
+        const lbNext = document.getElementById("lbNext");
+
+        let currentIndex = -1; // index in visibleItems array
+
+        function getVisibleItems() {
+          return Array.from(document.querySelectorAll(".gallery-item")).filter(
+            (el) => el.style.display !== "none"
+          );
+        }
+
+        // open lightbox for a given clicked figure element
+        function openLightboxFor(figure) {
+          const img = figure.querySelector("img");
+          const full = img.dataset.full || img.src;
+          lbImage.src = full;
+          lbImage.alt = img.alt || "";
+          lbCaption.textContent =
+            figure.querySelector("figcaption")?.textContent || "";
+          lb.setAttribute("aria-hidden", "false");
+
+          // update currentIndex within visible items
+          const visible = getVisibleItems();
+          currentIndex = visible.indexOf(figure);
+          // focus for keyboard control
+          lbClose.focus();
+        }
+
+        function closeLightbox() {
+          lb.setAttribute("aria-hidden", "true");
+          lbImage.src = "";
+          currentIndex = -1;
+        }
+
+        function showNext() {
+          const visible = getVisibleItems();
+          if (visible.length === 0) return;
+          currentIndex = (currentIndex + 1) % visible.length;
+          const fig = visible[currentIndex];
+          openLightboxFor(fig);
+        }
+
+        function showPrev() {
+          const visible = getVisibleItems();
+          if (visible.length === 0) return;
+          currentIndex = (currentIndex - 1 + visible.length) % visible.length;
+          const fig = visible[currentIndex];
+          openLightboxFor(fig);
+        }
+
+        // attach click to gallery items
+        items.forEach((fig) => {
+          fig.addEventListener("click", () => openLightboxFor(fig));
+          fig.tabIndex = 0; // make focusable
+          fig.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightboxFor(fig);
+            }
+          });
+        });
+
+        // filter behavior
+        filters.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            filters.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const f = btn.dataset.filter;
+            items.forEach((it) => {
+              const cat = it.dataset.category || "all";
+              if (f === "all" || cat === f) {
+                it.style.display = "";
+              } else {
+                it.style.display = "none";
+              }
+            });
+          });
+        });
+
+        // lightbox controls
+        lbClose.addEventListener("click", closeLightbox);
+        lbNext.addEventListener("click", showNext);
+        lbPrev.addEventListener("click", showPrev);
+
+        // keyboard nav
+        document.addEventListener("keydown", (e) => {
+          if (lb.getAttribute("aria-hidden") === "false") {
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowRight") showNext();
+            if (e.key === "ArrowLeft") showPrev();
+          }
+        });
+
+        // close lightbox when clicking outside image
+        lb.addEventListener("click", (e) => {
+          if (e.target === lb) closeLightbox();
+        });
+      })();
+    </script>
+  </body>
+</html>

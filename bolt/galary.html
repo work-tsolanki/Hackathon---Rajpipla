@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Gallery</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f8f8f8;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+      }
+
+      h1 {
+        margin-bottom: 10px;
+      }
+
+      .filter-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .filter-buttons button {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 20px;
+        background: #eee;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .filter-buttons button.active,
+      .filter-buttons button:hover {
+        background: #007bff;
+        color: white;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        justify-content: center;
+      }
+
+      .gallery-item {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: transform 0.3s;
+      }
+
+      .gallery-item:hover {
+        transform: translateY(-5px);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .caption {
+        padding: 10px;
+        font-size: 14px;
+        color: #333;
+      }
+
+      /* Lightbox */
+      .lightbox {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        justify-content: center;
+        align-items: center;
+      }
+
+      .lightbox img {
+        max-width: 90%;
+        max-height: 80%;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .lightbox:target {
+        display: flex;
+      }
+
+      .close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 30px;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Image Gallery</h1>
+    <p>Click any image to open the lightbox. Use buttons to filter.</p>
+
+    <div class="filter-buttons">
+      <button class="active" onclick="filterGallery('all')">All</button>
+      <button onclick="filterGallery('nature')">Nature</button>
+      <button onclick="filterGallery('city')">City</button>
+      <button onclick="filterGallery('people')">People</button>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-item nature">
+        <a href="#img1"
+          ><img src="https://picsum.photos/id/1015/400/300" alt="Mountain"
+        /></a>
+        <div class="caption">Mountain sunrise</div>
+      </div>
+      <div class="gallery-item city">
+        <a href="#img2"
+          ><img src="https://picsum.photos/id/1011/400/300" alt="City skyline"
+        /></a>
+        <div class="caption">City skyline</div>
+      </div>
+      <div class="gallery-item people">
+        <a href="#img3"
+          ><img src="https://picsum.photos/id/1005/400/300" alt="Portrait"
+        /></a>
+        <div class="caption">Friendly portrait</div>
+      </div>
+      <div class="gallery-item nature">
+        <a href="#img4"
+          ><img src="https://picsum.photos/id/102/400/300" alt="Forest"
+        /></a>
+        <div class="caption">Misty forest</div>
+      </div>
+      <div class="gallery-item city">
+        <a href="#img5"
+          ><img src="https://picsum.photos/id/1041/400/300" alt="Bridge"
+        /></a>
+        <div class="caption">Bridge at night</div>
+      </div>
+      <div class="gallery-item people">
+        <a href="#img6"
+          ><img src="https://picsum.photos/id/1002/400/300" alt="Group"
+        /></a>
+        <div class="caption">Street performers</div>
+      </div>
+    </div>
+
+    <!-- Lightbox Images -->
+    <div id="img1" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="https://picsum.photos/id/1015/800/600" alt="Mountain" />
+    </div>
+    <div id="img2" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="https://picsum.photos/id/1011/800/600" alt="City skyline" />
+    </div>
+    <div id="img3" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="https://picsum.photos/id/1005/800/600" alt="Portrait" />
+    </div>
+    <div id="img4" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="https://picsum.photos/id/102/800/600" alt="Forest" />
+    </div>
+    <div id="img5" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="https://picsum.photos/id/1041/800/600" alt="Bridge" />
+    </div>
+    <div id="img6" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="https://picsum.photos/id/1002/800/600" alt="Group" />
+    </div>
+
+    <script>
+      function filterGallery(category) {
+        let items = document.querySelectorAll(".gallery-item");
+        let buttons = document.querySelectorAll(".filter-buttons button");
+
+        buttons.forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+
+        items.forEach((item) => {
+          if (category === "all" || item.classList.contains(category)) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
