@@ -98,4 +98,4 @@ def GeminiAPITest():
         reply = result["candidates"][0]["content"]["parts"][0]["text"]
         print("Model reply:", reply)
 
-GoogleAPITest()
+GooglePlaceAPITest()
