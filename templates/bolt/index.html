@@ -1,144 +1,102 @@
 <!DOCTYPE html>
+
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Rajpipla State & Rajvant Palace - Royal Heritage</title>
-    <meta
-      name="description"
-      content="Discover the royal heritage of Rajpipla State and the magnificent Rajvant Palace - A legacy since 1340"
-    />
-    <!-- Fonts & icons -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-      integrity="sha512-yH6f... (truncated integrity ok)"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <!-- Single-file CSS (royal theme) -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-  </head>
-  <body>
-    <!-- NAV -->
-    <nav class="navbar" role="navigation" aria-label="Main Navigation">
-      <div class="nav-left">
-        <div class="logo" aria-hidden>
-          <h1>Rajpipla Palace</h1>
-          <p>Preserving Royal Heritage</p>
-        </div>
-      </div>
-
-      <div class="weather">
-        <img src="https://openweathermap.org/img/wn/02d.png" id="weather-icon" src="" alt="Weather" />
-        <span id="weather-text">Loading...</span>
-      </div>
-
-      <div class="nav-links" aria-hidden>
-        <a href="#home" data-translate="nav.home">Home</a>
-        <a href="#history" data-translate="nav.history">History</a>
-
-        <a href="#palace" data-translate="nav.palace">Palace</a>
-
-        <a href="#contact" data-translate="nav.contact">Contact</a>
-        <a href="feedback.html" data-translate="nav.feedback">Feedback</a>
-        <select
-          id="language-select"
-          class="language-dropdown"
-          aria-label="Choose language"
-        >
-          <option value="en">English</option>
-          <option value="hi">हिंदी</option>
-          <option value="gu">ગુજરાતી</option>
-        </select>
-      </div>
-
-      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
-        <span class="bar"></span><span class="bar"></span
-        ><span class="bar"></span>
-      </button>
-    </nav>
-
-    <!-- mobile nav -->
-    <div class="nav-mobile" id="nav-mobile" aria-hidden>
-      <a href="#home" data-translate="nav.home">Home</a>
-      <a href="#history" data-translate="nav.history">History</a>
-
-      <a href="#palace" data-translate="nav.palace">Palace</a>
-
-      <a href="#contact" data-translate="nav.contact">Contact</a>
-      <a href="feedback.html" data-translate="nav.feedback">Feedback</a>
-      <div style="margin-top: 14px">
-        <select
-          id="language-select-mobile"
-          class="language-dropdown"
-          aria-label="Choose language mobile"
-        >
-          <option value="en">English</option>
-          <option value="hi">हिंदी</option>
-          <option value="gu">ગુજરાતી</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- HERO -->
-    <header id="home" class="hero" role="banner">
-      <!-- 🎥 Background Video -->
-      <video autoplay muted loop playsinline class="hero-bg-video">
-        <source
-          src="{{ url_for('static', filename='exterior_interior/Rajpipla_Palace.mp4') }}"
-          type="video/mp4"
-        />
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Rajpipla State &amp; Rajvant Palace - Royal Heritage</title>
+<meta content="Discover the royal heritage of Rajpipla State and the magnificent Rajvant Palace - A legacy since 1340" name="description"/>
+<!-- Fonts & icons -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-yH6f... (truncated integrity ok)" referrerpolicy="no-referrer" rel="stylesheet"/>
+<!-- Single-file CSS (royal theme) -->
+<link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet"/>
+<meta charset="utf-8"/><link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet"/></head>
+<body>
+<!-- NAV -->
+<nav aria-label="Main Navigation" class="navbar" role="navigation">
+<div class="nav-left">
+<div class="logo">
+<img alt="Rajpipla Palace Logo" src="{{ url_for('static', filename='Images_of_content/logoset.png') }}"/>
+</div>
+</div>
+<div class="weather">
+<img alt="Weather" id="weather-icon" src="https://openweathermap.org/img/wn/02d.png"/>
+<span id="weather-text">Ahmedabad: 32°C</span>
+</div>
+<div aria-hidden="" class="nav-links">
+<a data-translate="nav.home" href="#home">Home</a>
+<a data-translate="nav.history" href="#history">History</a>
+<a data-translate="nav.palace" href="#palace">Palace</a>
+<a data-translate="nav.contact" href="#contact">Contact</a>
+<a data-translate="nav.galary" href="{{ url_for('gallery') }}">Gallery</a>
+<a data-translate="nav.feedback" href="{{ url_for('feedback') }}">Feedback</a>
+<select aria-label="Choose language" class="language-dropdown" id="language-select">
+<option value="en">English</option>
+<option value="hi">हिंदी</option>
+<option value="gu">ગુજરાતી</option>
+</select>
+</div>
+<a href="{{ url_for('login') }}">
+  <button class="btn">Login / Register</button>
+</a>
+<button aria-label="Open menu" class="nav-toggle" id="nav-toggle">
+<span class="bar"></span><span class="bar"></span><span class="bar"></span>
+</button>
+</nav>
+<!-- mobile nav -->
+<div aria-hidden="" class="nav-mobile" id="nav-mobile">
+<a data-translate="nav.home" href="#home">Home</a>
+<a data-translate="nav.history" href="#history">History</a>
+<a data-translate="nav.palace" href="#palace">Palace</a>
+<a data-translate="nav.contact" href="#contact">Contact</a>
+<a data-translate="nav.feedback" href="{{ url_for('gallery') }}">Gallery</a>
+<a data-translate="nav.feedback" href="{{ url_for('feedback') }}"></a>>Feedback</a>
+<div style="margin-top: 14px">
+<select aria-label="Choose language mobile" class="language-dropdown" id="language-select-mobile">
+<option value="en">English</option>
+<option value="hi">हिंदी</option>
+<option value="gu">ગુજરાતી</option>
+</select>
+</div>
+</div>
+<!-- HERO -->
+<header class="hero" id="home" role="banner">
+<!-- 🎥 Background Video -->
+<video autoplay="" class="hero-bg-video" loop="" muted="" playsinline="">
+<source src="{{ url_for('static', filename='exterior_interior/Rajpipla_Palace.mp4') }}" type="video/mp4"/>
         Your browser does not support the video tag.
       </video>
-
-      <!-- Overlay for dark effect -->
-      <div class="hero-overlay"></div>
-
-      <!-- Hero Content -->
-      <div class="hero-content container" role="region" aria-label="Hero">
-        <h2 class="hero-title fade-in" data-translate="hero.title">
-          Rajpipla State & Rajvant Palace
+<!-- Overlay for dark effect -->
+<div class="hero-overlay"></div>
+<!-- Hero Content -->
+<div aria-label="Hero" class="hero-content container" role="region">
+<h2 class="hero-title fade-in" data-translate="hero.title">
+          Rajpipla State &amp; Rajvant Palace
         </h2>
-        <div class="hero-sub" data-translate="hero.subtitle">
+<div class="hero-sub" data-translate="hero.subtitle">
           A Royal Legacy Since 1340
         </div>
-        <div style="margin-top: 16px">
-          <button
-            class="hero-cta"
-            onclick="document.querySelector('#history').scrollIntoView({behavior:'smooth'})"
-            data-translate="hero.cta"
-          >
+<div style="margin-top: 16px">
+<button class="hero-cta" data-translate="hero.cta" onclick="document.querySelector('#history').scrollIntoView({behavior:'smooth'})">
             Explore Heritage
           </button>
-        </div>
-      </div>
-
-      <div class="scroll-indicator" aria-hidden>
-        <i class="fa-solid fa-chevron-down"></i>
-      </div>
-    </header>
-
-    <section class="about" id="about">
-      <div class="about-container">
-        <!-- Left: Big Image -->
-        <div class="about-image">
-          <img
-            src="{{ url_for('static', filename='museum/raja.jpeg') }}"
-            alt="About Rajpipla"
-            height="500dp"
-            width="450dp"
-          />
-        </div>
-
-        <!-- Right: Content -->
-        <div class="about-content">
-          <h2>“Journey into Rajpipla’s Royal Legacy”</h2>
-          <p>
+</div>
+</div>
+<div aria-hidden="" class="scroll-indicator">
+<i class="fa-solid fa-chevron-down"></i>
+</div>
+</header>
+<section class="about" id="about">
+<div class="about-container">
+<!-- Left: Big Image -->
+<div class="about-image">
+<img alt="About Rajpipla" height="500dp" src="{{ url_for('static', filename='museum/raja.jpeg') }}" width="450dp"/>
+</div>
+<!-- Right: Content -->
+<div class="about-content">
+<h2>“Journey into Rajpipla’s Royal Legacy”</h2>
+<p>
             Gracefully standing on the banks of the sacred Narmada, Rajpipla
             Palace is more than a landmark—it’s a journey into royal history.
             Built by the Gohil Rajput dynasty, this palace once echoed with the
@@ -149,8 +107,8 @@
             galleries, every corner of the palace offers a story waiting to be
             discovered. Here, history doesn’t just live—it invites you in.
           </p>
-          <br />
-          <p>
+<br/>
+<p>
             The story of Rajpipla's palaces is inseparable from the life and
             vision of Maharaja Vijaysinhji Chhatrasinhji (1890–1951) of the
             Gohil Rajput dynasty, who ascended the throne in 1915. Educated and
@@ -158,93 +116,89 @@
             modern royal identity that reflected both Rajput tradition and
             European sophistication.
           </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- HISTORY -->
-    <section id="history" class="container">
-      <h3 class="section-title" data-translate="history.title">
+</div>
+</div>
+</section>
+<!-- HISTORY -->
+<section class="container" id="history">
+<h3 class="section-title" data-translate="history.title">
         History of Rajpipla State
       </h3>
-      <p class="section-sub" data-translate="history.subtitle">
+<p class="section-sub" data-translate="history.subtitle">
         Stories, rulers and the legacy through centuries
       </p>
-
-      <section class="timeline-section">
-        <div class="timeline-wrapper">
-          <button class="nav-btn prev" onclick="scrollTimeline(-1)">
-            &#10094;
+<section class="timeline-section">
+<div class="timeline-wrapper">
+<button class="nav-btn prev" onclick="scrollTimeline(-1)">
+            ❮
           </button>
-
-          <div class="timeline-container" id="timeline">
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>1705-1715<br />Mota Verisalji I.</p>
-            </div>
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>1715-1754<br />Gomalsinghji Jitsinhji.</p>
-            </div>
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>1754 (6 months)<br />Dalilsinhji (Usurper)</p>
-            </div>
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>1754-1764<br />Pratapsinhji.</p>
-            </div>
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>1764-1786: <br />Raisinhji.</p>
-            </div>
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>1786-1803<br />Ajabsinhji.</p>
-            </div>
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>1793-1803<br />Naharsinhji (as Regent)..</p>
-            </div>
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>1803-1810<br />Ramsinhji.</p>
-            </div>
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>1810-1821<br />Naharsinhji (as Ruler).</p>
-            </div>
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>1821-1860<br />Verisalji II.</p>
-            </div>
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>1860-1897<br />Gambhirsinhji Verisalji.</p>
-            </div>
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>
-                1897-1915<br />Chhatrasinhji Gambhirsinhji (knighted in 1911).
+<div class="timeline-container" id="timeline">
+<div class="timeline-item">
+<div class="circle"></div>
+<p>1705-1715<br/>Mota Verisalji I.</p>
+</div>
+<div class="timeline-item">
+<div class="circle"></div>
+<p>1715-1754<br/>Gomalsinghji Jitsinhji.</p>
+</div>
+<div class="timeline-item">
+<div class="circle"></div>
+<p>1754 (6 months)<br/>Dalilsinhji (Usurper)</p>
+</div>
+<div class="timeline-item">
+<div class="circle"></div>
+<p>1754-1764<br/>Pratapsinhji.</p>
+</div>
+<div class="timeline-item">
+<div class="circle"></div>
+<p>1764-1786: <br/>Raisinhji.</p>
+</div>
+<div class="timeline-item">
+<div class="circle"></div>
+<p>1786-1803<br/>Ajabsinhji.</p>
+</div>
+<div class="timeline-item">
+<div class="circle"></div>
+<p>1793-1803<br/>Naharsinhji (as Regent)..</p>
+</div>
+<div class="timeline-item">
+<div class="circle"></div>
+<p>1803-1810<br/>Ramsinhji.</p>
+</div>
+<div class="timeline-item">
+<div class="circle"></div>
+<p>1810-1821<br/>Naharsinhji (as Ruler).</p>
+</div>
+<div class="timeline-item">
+<div class="circle"></div>
+<p>1821-1860<br/>Verisalji II.</p>
+</div>
+<div class="timeline-item">
+<div class="circle"></div>
+<p>1860-1897<br/>Gambhirsinhji Verisalji.</p>
+</div>
+<div class="timeline-item">
+<div class="circle"></div>
+<p>
+                1897-1915<br/>Chhatrasinhji Gambhirsinhji (knighted in 1911).
               </p>
-            </div>
-            <div class="timeline-item">
-              <div class="circle"></div>
-              <p>
-                1915-1947<br />Vijaysinhji Chhatrasinhji (Maharaja from 1921)..
+</div>
+<div class="timeline-item">
+<div class="circle"></div>
+<p>
+                1915-1947<br/>Vijaysinhji Chhatrasinhji (Maharaja from 1921)..
               </p>
-            </div>
-          </div>
-
-          <button class="nav-btn next" onclick="scrollTimeline(1)">
-            &#10095;
+</div>
+</div>
+<button class="nav-btn next" onclick="scrollTimeline(1)">
+            ❯
           </button>
-        </div>
-      </section>
-      <h2 class="timeline-title">About Rajpipla Palace</h2>
-      <div class="history-grid" style="margin-top: 26px">
-        <div class="about-content">
-          <p>
+</div>
+</section>
+<h2 class="timeline-title">About Rajpipla Palace</h2>
+<div class="history-grid" style="margin-top: 26px">
+<div class="about-content">
+<p>
             The Rajpipla Royal Family has made significant contributions to art,
             architecture, and culture. Their legacy continues to inspire and
             influence the region's cultural landscape. The magnificent Rajvant
@@ -257,14 +211,14 @@
             came to the throne, he made the palace his primary residence and
             oversaw further enhancements during the 1920s.
           </p>
-          <p>
+<p>
             After 1948, the princely state of Rajpipla was integrated into the
             Indian Union. The royal family remained respected as cultural
             custodians, preserving their heritage and traditions. Today, the
             palaces of Rajpipla serve as heritage hotels and museums, allowing
             visitors to experience the grandeur of a bygone era.
           </p>
-          <p>
+<p>
             The story of Rajpipla's palaces is inseparable from the life and
             vision of Maharaja Vijaysinhji Chhatrasinhji (1890–1951) of the
             Gohil Rajput dynasty, who ascended the throne in 1915. Educated and
@@ -277,7 +231,7 @@
             His efforts add a modern and inspiring chapter to the dynasty's long
             history.
           </p>
-          <p>
+<p>
             The palace was converted into a heritage hotel (Rajvant Palace
             Resort) and partly into a museum by the descendants of the Gohil
             royal family. The museum preserves and showcases the family's
@@ -290,32 +244,21 @@
             modernity, devotion, and resilience that has earned Rajpipla its
             reputation as the Pearl of the Narmada.
           </p>
-        </div>
-
-        <div class="about-images">
-          <img
-            src="{{ url_for('static', filename='images_of_content/pal2.jpg') }}"
-            alt="Rajpipla Palace view 1"
-          />
-          <img
-            src="{{ url_for('static', filename='exterior_interior/palace.jpg') }}"
-            alt="Rajpipla Palace view 2"
-          />
-          <img
-            src="{{ url_for('static', filename='exterior_interior/nightview2.jpg') }}"
-            alt="Rajpipla Palace view 2"
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- PALACE -->
-    <section id="palace" class="container">
-      <h1>Rajvant Palace Royal Family: A Legacy of Grandeur</h1>
-      <p class="section-sub" data-translate="palace.subtitle">
+</div>
+<div class="about-images">
+<img alt="Rajpipla Palace view 1" src="{{ url_for('static', filename='Images_of_content/pal2.jpg') }}"/>
+<img alt="Rajpipla Palace view 2" src="{{ url_for('static', filename='exterior_interior/palace.jpg') }}"/>
+<img alt="Rajpipla Palace view 2" src="{{ url_for('static', filename='exterior_interior/nightview2.jpg') }}"/>
+</div>
+</div>
+</section>
+<!-- PALACE -->
+<section class="container" id="palace">
+<h1>Rajvant Palace Royal Family: A Legacy of Grandeur</h1>
+<p class="section-sub" data-translate="palace.subtitle">
         Architecture, interiors and the sprawling estate
       </p>
-      <p>
+<p>
         The Rajpipla Royal Family, belonging to the illustrious Gohil Rajput
         dynasty, has a rich history that spans over 600 years. Founded by Kumar
         Shri Samarsinhji Mokhdaji, also known as Arjunsinhji, around 1340 CE,
@@ -325,484 +268,320 @@
         architectural patronage. The family's legacy is deeply rooted in the
         cultural and historical heritage of the region.
       </p>
-
-      <div class="palace-grid" style="margin-top: 22px">
-        <div>
-          <div class="palace-detail fade-in">
-            <h4>Maharana Shri Verisalji II Naharsinhji (1821-1860):</h4>
-            <p>
+<div class="palace-grid" style="margin-top: 22px">
+<div>
+<div class="palace-detail fade-in">
+<h4>Maharana Shri Verisalji II Naharsinhji (1821-1860):</h4>
+<p>
               A just and fair ruler who navigated the complexities of British
               colonial rule.
             </p>
-          </div>
-
-          <div class="palace-detail fade-in" style="margin-top: 12px">
-            <h4>Maharana Shri Gambhirsinhji II Verisalji (1860-1897):</h4>
-            <p>
+</div>
+<div class="palace-detail fade-in" style="margin-top: 12px">
+<h4>Maharana Shri Gambhirsinhji II Verisalji (1860-1897):</h4>
+<p>
               A visionary leader who invested in infrastructure, including the
               construction of the Ankleshwar-Rajpipla railway line.
             </p>
-          </div>
-
-          <div class="palace-detail fade-in" style="margin-top: 12px">
-            <h4>Maharana Sir Chhatrasinhji Gambhirsinhji (1897-1915):</h4>
-            <p>
+</div>
+<div class="palace-detail fade-in" style="margin-top: 12px">
+<h4>Maharana Sir Chhatrasinhji Gambhirsinhji (1897-1915):</h4>
+<p>
               A statesman who strengthened ties with the British Raj while
               safeguarding Rajpipla's autonomy. He was knighted as a K.C.I.E. in
               1911.
             </p>
-          </div>
-          <div class="palace-detail fade-in" style="margin-top: 12px">
-            <h4>Maharaja Sir Vijaysinhji Chhatrasinhji (1915-1947):</h4>
-            <p>
+</div>
+<div class="palace-detail fade-in" style="margin-top: 12px">
+<h4>Maharaja Sir Vijaysinhji Chhatrasinhji (1915-1947):</h4>
+<p>
               A cosmopolitan figure, polo player, and horse racing enthusiast
               who won the Epsom Derby in 1934. He expanded Rajvant Palace,
               contributed to schools, hospitals, and public institutions, and
               signed the Instrument of Accession in 1948.
             </p>
-          </div>
-        </div>
-
-        <div>
-          <div class="gallery-grid">
-            <div class="gallery-item">
-              <img src="{{ url_for('static', filename='images_of_content/family.jpg') }}" alt="Palace exterior" />
-            </div>
-            <div class="gallery-item">
-              <img src="{{ url_for('static', filename='images_of_content/o1.jpg') }}" alt="Palace exterior" />
-            </div>
-            <div class="gallery-item">
-              <img src="{{ url_for('static', filename='images_of_content/02.jpg') }}" alt="Palace exterior" />
-            </div>
-            <div class="gallery-item">
-              <img src="{{ url_for('static', filename='images_of_content/03.jpg') }}" alt="Palace interior" />
-            </div>
-            <div class="gallery-item">
-              <img src="{{ url_for('static', filename='exterior_interior/palace.jpg') }}" alt="Palace gardens" />
-            </div>
-            <div class="gallery-item">
-              <img src="{{ url_for('static', filename='images_of_content/04.jpg') }}" alt="Palace architecture" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Discover More Section -->
-
-    <h1>Discover Rajpipla</h1>
-
-    <div class="discover-section">
-      <!-- Food -->
-      <div class="card" onclick="openPopup('food')">
-        <img src="https://via.placeholder.com/300x200?text=Food" alt="Food" />
-        <div class="card-content">
-          <h3>Food</h3>
-          <p>
-            Taste the flavors of Rajpipla with its traditional and local
+</div>
+</div>
+<div>
+<div class="gallery-grid">
+<div class="gallery-item">
+<img alt="Palace exterior" src="{{ url_for('static', filename='Images_of_content/family.jpg') }}"/>
+</div>
+<div class="gallery-item">
+<img alt="Palace exterior" src="{{ url_for('static', filename='Images_of_content/o1.jpg') }}"/>
+</div>
+<div class="gallery-item">
+<img alt="Palace exterior" src="{{ url_for('static', filename='Images_of_content/02.jpg') }}"/>
+</div>
+<div class="gallery-item">
+<img alt="Palace interior" src="{{ url_for('static', filename='Images_of_content/03.jpg') }}"/>
+</div>
+<div class="gallery-item">
+<img alt="Palace gardens" src="{{ url_for('static', filename='exterior_interior/palace.jpg') }}"/>
+</div>
+<div class="gallery-item">
+<img alt="Palace architecture" src="{{ url_for('static', filename='Images_of_content/04.jpg') }}"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Discover More Section -->
+<h1>Discover Rajpipla</h1>
+<div class="discover-section">
+<!-- Food -->
+<div class="card" onclick="openPopup('food')">
+<img alt="Food" src="{{ url_for('static', filename='food/Kathiyawadi_Thali.jpg') }}"/>
+<div class="card-content">
+<h3>Near By Foodcourt</h3>
+<p>
+            Taste the flavors of Rajpipla with its traditional and food
             cuisines.
           </p>
-        </div>
-      </div>
-
-      <!-- Festivals -->
-      <div class="card" onclick="openPopup('festival')">
-        <img
-          src="https://via.placeholder.com/300x200?text=Festival"
-          alt="Festival"
-        />
-        <div class="card-content">
-          <h3>Festivals & Events</h3>
-          <p>
+</div>
+</div>
+<!-- Festivals -->
+<div class="card" onclick="openPopup('festival')">
+<img alt="Festival" src="{{ url_for('static', filename='Images_of_content/shri_harsiddhi_mataji_mandir_at_rajpipla_iii.webp') }}"/>
+<div class="card-content">
+<h3>Festivals &amp; Events</h3>
+<p>
             Celebrate the vibrant festivals and cultural events of Rajpipla.
           </p>
-        </div>
-      </div>
-
-      <!-- Famous Places -->
-      <div class="card" onclick="openPopup('places')">
-        <img
-          src="https://via.placeholder.com/300x200?text=Places"
-          alt="Places"
-        />
-        <div class="card-content">
-          <h3>Famous Places</h3>
-          <p>
+</div>
+</div>
+<!-- Famous Places -->
+<div class="card" onclick="openPopup('places')">
+<img alt="Places" src="{{ url_for('static', filename='places_to_visit/Zarwani_waterfall.jpg') }}"/>
+<div class="card-content">
+<h3>Famous Places</h3>
+<p>
             Explore the iconic and beautiful tourist attractions in Rajpipla.
           </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Popup Section -->
-    <div id="popup" class="popup">
-      <div class="popup-content">
-        <span class="close" onclick="closePopup()">&times;</span>
-        <h2 id="popup-title"></h2>
-        <div class="popup-grid" id="popup-grid">
-          <!-- Sub containers injected here -->
-        </div>
-      </div>
-    </div>
-
-    <!-- Detail Popup -->
-    <div id="detail-popup" class="detail-popup">
-      <div class="detail-content">
-        <span class="close" onclick="closeDetailPopup()">&times;</span>
-        <h2 id="detail-title"></h2>
-        <img
-          id="detail-img"
-          src=""
-          alt=""
-          style="width: 100%; max-height: 300px; object-fit: cover"
-        />
-        <p id="detail-description"></p>
-      </div>
-    </div>
-
-    <!-- MUSEUM -->
-    <section
-      id="highlights-section"
-      style="
+</div>
+</div>
+</div>
+<!-- Popup Section -->
+<div class="popup" id="popup">
+<div class="popup-content">
+<span class="close" onclick="closePopup()">×</span>
+<h2 id="popup-title"></h2>
+<div class="popup-grid" id="popup-grid">
+<!-- Sub containers injected here -->
+</div>
+</div>
+</div>
+<!-- Detail Popup -->
+<div class="detail-popup" id="detail-popup">
+<div class="detail-content">
+<span class="close" onclick="closeDetailPopup()">×</span>
+<h2 id="detail-title"></h2>
+<img alt="" id="detail-img" src="" style="width: 100%; max-height: 300px; object-fit: cover"/>
+<p id="detail-description"></p>
+</div>
+</div>
+<!-- MUSEUM -->
+<section id="highlights-section" style="
         background: linear-gradient(180deg, transparent, var(--light-gold));
-      "
-    >
-      <div class="highlights-container">
-        <center>
-          <h1>Highlights Of Rajpipla</h1>
-          <p class="highlights-sub" data-translate="museum.subtitle">
+      ">
+<div class="highlights-container">
+<center>
+<h1>Highlights Of Rajpipla</h1>
+<p class="highlights-sub" data-translate="museum.subtitle">
             Discover priceless artifacts and treasures
           </p>
-        </center>
-
-        <!-- Slider -->
-        <div class="highlights-slider" id="highlightsSlider">
-          <div class="highlights-track">
-            <div
-              class="highlight-card"
-              data-src="{{ url_for('static', filename='exterior_interior/long_dinning.jpg') }}"
-            >
-              <img
-                src="{{ url_for('static', filename='exterior_interior/long_dinning.jpg') }}"
-                alt="Long Dining"
-              />
-            </div>
-            <div class="highlight-card" data-src="{{ url_for('static', filename='museum/2.jpg') }}">
-              <img src="{{ url_for('static', filename='museum/2.jpg') }}" alt="Artifact 2" />
-            </div>
-            <div
-              class="highlight-card"
-              data-src="{{ url_for('static', filename='exterior_interior/toparea.jpg') }}"
-            >
-              <img src="{{ url_for('static', filename='exterior_interior/toparea.jpg') }}" alt="Top Area" />
-            </div>
-            <div class="highlight-card" data-src="{{ url_for('static', filename='room_photos/goldbed.jpg') }}">
-              <img src="{{ url_for('static', filename='room_photos/goldbed.jpg') }}" alt="Gold Bed" />
-            </div>
-            <div class="highlight-card" data-src="{{ url_for('static', filename='museum/5.jpg') }}">
-              <img src="{{ url_for('static', filename='museum/5.jpg') }}" alt="Artifact 5" />
-            </div>
-            <div class="highlight-card" data-src="{{ url_for('static', filename='museum/6.jpg') }}">
-              <img src="{{ url_for('static', filename='museum/6.jpg') }}" alt="Artifact 6" />
-            </div>
-            <div class="highlight-card" data-src="{{ url_for('static', filename='museum/7.jpg') }}">
-              <img src="{{ url_for('static', filename='museum/7.jpg') }}" alt="Artifact 7" />
-            </div>
-            <div class="highlight-card" data-src="{{ url_for('static', filename='museum/8.jpg') }}">
-              <img src="{{ url_for('static', filename='museum/8.jpg') }}" alt="Artifact 8" />
-            </div>
-            <div class="highlight-card" data-src="{{ url_for('static', filename='museum/9.jpg') }}">
-              <img src="{{ url_for('static', filename='museum/9.jpg') }}" alt="Artifact 9" />
-            </div>
-            <div class="highlight-card" data-src="{{ url_for('static', filename='museum/10.jpg') }}">
-              <img src="{{ url_for('static', filename='museum/10.jpg') }}" alt="Artifact 10" />
-            </div>
-            <div class="highlight-card" data-src="{{ url_for('static', filename='museum/11.jpg') }}">
-              <img src="{{ url_for('static', filename='museum/11.jpg') }}" alt="Artifact 11" />
-            </div>
-          </div>
+</center>
+<!-- Slider -->
+<div class="highlights-slider" id="highlightsSlider">
+<div class="highlights-track">
+<div class="highlight-card" data-src="./exterior&amp;interior/long dinning.jpg">
+<img alt="Long Dining" src="{{ url_for('static', filename='exterior_interior/long_dinning.jpg') }}"/>
+</div>
+<div class="highlight-card" data-src="./museum/2.jpg">
+<img alt="Artifact 2" src="{{ url_for('static', filename='museum/2.jpg') }}"/>
+</div>
+<div class="highlight-card" data-src="./exterior&amp;interior/toparea.jpg">
+<img alt="Top Area" src="{{ url_for('static', filename='exterior_interior/toparea.jpg') }}"/>
+</div>
+<div class="highlight-card" data-src="./Images of content/goldbed.jpg">
+<img alt="Gold Bed" src="{{ url_for('static', filename='room_photos/goldbed.jpg') }}"/>
+</div>
+<div class="highlight-card" data-src="./museum/5.jpg">
+<img alt="Artifact 5" src="{{ url_for('static', filename='museum/5.jpg') }}"/>
+</div>
+<div class="highlight-card" data-src="./museum/6.jpg">
+<img alt="Artifact 6" src="{{ url_for('static', filename='museum/6.jpg') }}"/>
+</div>
+<div class="highlight-card" data-src="./museum/7.jpg">
+<img alt="Artifact 7" src="{{ url_for('static', filename='museum/7.jpg') }}"/>
+</div>
+<div class="highlight-card" data-src="./museum/8.jpg">
+<img alt="Artifact 8" src="{{ url_for('static', filename='museum/8.jpg') }}"/>
+</div>
+<div class="highlight-card" data-src="./museum/9.jpg">
+<img alt="Artifact 9" src="{{ url_for('static', filename='museum/9.jpg') }}"/>
+</div>
+<div class="highlight-card" data-src="./museum/10.jpg">
+<img alt="Artifact 10" src="{{ url_for('static', filename='museum/10.jpg') }}"/>
+</div>
+<div class="highlight-card" data-src="./museum/11.jpg">
+<img alt="Artifact 11" src="{{ url_for('static', filename='museum/11.jpg') }}"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Popup -->
+<div class="highlight-popup" id="highlightPopup">
+<div class="highlight-popup-content">
+<span class="highlight-close" id="highlightClose">×</span>
+<img alt="Popup Image" id="highlightPopupImage" src=""/>
+</div>
+</div>
+<!-- CONTACT -->
+<b><h1>Contact &amp; Suggestion</h1></b>
+</div> <section class="map-form-wrapper" id="contact">
+<!-- Map Section -->
+<div class="map-container">
+<iframe allowfullscreen="" height="100%" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.947802593393!2d73.50836917530578!3d21.87064156051219!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39606103835c16fb%3A0x93b94a7a59e03b39!2sRajpipla%20Palace!5e0!3m2!1sen!2sin!4v1694595400000!5m2!1sen!2sin" style="border: 0" width="100%">
+</iframe>
+</div>
+<!-- Feedback Form Section -->
+<div class="feedback-container">
+<h2>Feedback Form</h2>
+<form id="feedbackForm">
+<div class="form-row">
+<div class="form-group">
+<label for="firstname">First Name</label>
+<input id="firstname" name="firstname" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="lastname">Last Name</label>
+<input id="lastname" name="lastname" required="" type="text"/>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="email">Email</label>
+<input id="email" name="email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="mobile">Mobile No</label>
+<input id="mobile" name="mobile" required="" type="tel"/>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="country">Country</label>
+<input id="country" name="country" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="state">State</label>
+<input id="state" name="state" required="" type="text"/>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="title">Title</label>
+<select id="title" name="title" required="">
+<option value="">Select</option>
+<option value="Mr">Mr</option>
+<option value="Mrs">Mrs</option>
+<option value="Ms">Ms</option>
+<option value="Dr">Dr</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label for="description">Description</label>
+<textarea id="description" name="description" required="" rows="4"></textarea>
+</div>
+<div class="form-actions">
+<button type="submit">Submit</button>
+<button type="reset">Reset</button>
+</div>
+</form>
+</div>
+</section>
+<!-- Chatbot Widget -->
+<!-- Chat Toggle Button -->
+<div class="chat-toggle">💬</div>
+<!-- Chat Window -->
+<div class="chat-window" id="chatWindow">
+<div class="chat-header">
+        Rajpipla Palace Bot
+        <span class="chat-close" id="chatClose">×</span>
+</div>
+<div class="chat-messages" id="chatMessages">
+<div class="message bot">
+          Hello! 👋 Ask me anything about Rajpipla Palace.
         </div>
-      </div>
-    </section>
-
-    <!-- Popup -->
-    <div class="highlight-popup" id="highlightPopup">
-      <div class="highlight-popup-content">
-        <span class="highlight-close" id="highlightClose">&times;</span>
-        <img id="highlightPopupImage" src="" alt="Popup Image" />
-      </div>
-    </div>
-
-    <h1>Image Gallery</h1>
-    <p>Click any image to open the lightbox. Use buttons to filter.</p>
-
-    <div class="filter-buttons">
-      <button class="active" onclick="filterGallery('all')">All</button>
-      <button onclick="filterGallery('nature')">Nature</button>
-      <button onclick="filterGallery('city')">City</button>
-      <button onclick="filterGallery('people')">People</button>
-    </div>
-
-    <div class="gallery">
-      <div class="gallery-item nature">
-        <a href="#img1"
-          ><img src="https://picsum.photos/id/1015/400/300" alt="Mountain"
-        /></a>
-        <div class="caption">Mountain sunrise</div>
-      </div>
-      <div class="gallery-item city">
-        <a href="#img2"
-          ><img src="https://picsum.photos/id/1011/400/300" alt="City skyline"
-        /></a>
-        <div class="caption">City skyline</div>
-      </div>
-      <div class="gallery-item people">
-        <a href="#img3"
-          ><img src="https://picsum.photos/id/1005/400/300" alt="Portrait"
-        /></a>
-        <div class="caption">Friendly portrait</div>
-      </div>
-      <div class="gallery-item nature">
-        <a href="#img4"
-          ><img src="https://picsum.photos/id/102/400/300" alt="Forest"
-        /></a>
-        <div class="caption">Misty forest</div>
-      </div>
-      <div class="gallery-item city">
-        <a href="#img5"
-          ><img src="https://picsum.photos/id/1041/400/300" alt="Bridge"
-        /></a>
-        <div class="caption">Bridge at night</div>
-      </div>
-      <div class="gallery-item people">
-        <a href="#img6"
-          ><img src="https://picsum.photos/id/1002/400/300" alt="Group"
-        /></a>
-        <div class="caption">Street performers</div>
-      </div>
-    </div>
-
-    <!-- Lightbox Images -->
-    <div id="img1" class="lightbox">
-      <a href="#" class="close">&times;</a>
-      <img src="https://picsum.photos/id/1015/800/600" alt="Mountain" />
-    </div>
-    <div id="img2" class="lightbox">
-      <a href="#" class="close">&times;</a>
-      <img src="https://picsum.photos/id/1011/800/600" alt="City skyline" />
-    </div>
-    <div id="img3" class="lightbox">
-      <a href="#" class="close">&times;</a>
-      <img src="https://picsum.photos/id/1005/800/600" alt="Portrait" />
-    </div>
-    <div id="img4" class="lightbox">
-      <a href="#" class="close">&times;</a>
-      <img src="https://picsum.photos/id/102/800/600" alt="Forest" />
-    </div>
-    <div id="img5" class="lightbox">
-      <a href="#" class="close">&times;</a>
-      <img src="https://picsum.photos/id/1041/800/600" alt="Bridge" />
-    </div>
-    <div id="img6" class="lightbox">
-      <a href="#" class="close">&times;</a>
-      <img src="https://picsum.photos/id/1002/800/600" alt="Group" />
-    </div>
-
-    <!-- CONTACT -->
-    <b><h1>Contact & Suggestion</h1></b>
-    <section class="map-form-wrapper">
-      <!-- Map Section -->
-      <div class="map-container">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.947802593393!2d73.50836917530578!3d21.87064156051219!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39606103835c16fb%3A0x93b94a7a59e03b39!2sRajpipla%20Palace!5e0!3m2!1sen!2sin!4v1694595400000!5m2!1sen!2sin"
-          width="100%"
-          height="100%"
-          style="border: 0"
-          allowfullscreen=""
-          loading="lazy"
-        >
-        </iframe>
-      </div>
-
-      <!-- Feedback Form Section -->
-      <div class="feedback-container">
-        <h2>Feedback Form</h2>
-        <form id="feedbackForm">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="firstname">First Name</label>
-              <input type="text" id="firstname" name="firstname" required />
-            </div>
-            <div class="form-group">
-              <label for="lastname">Last Name</label>
-              <input type="text" id="lastname" name="lastname" required />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required />
-            </div>
-            <div class="form-group">
-              <label for="mobile">Mobile No</label>
-              <input type="tel" id="mobile" name="mobile" required />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="country">Country</label>
-              <input type="text" id="country" name="country" required />
-            </div>
-            <div class="form-group">
-              <label for="state">State</label>
-              <input type="text" id="state" name="state" required />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="title">Title</label>
-              <select id="title" name="title" required>
-                <option value="">Select</option>
-                <option value="Mr">Mr</option>
-                <option value="Mrs">Mrs</option>
-                <option value="Ms">Ms</option>
-                <option value="Dr">Dr</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="description">Description</label>
-            <textarea
-              id="description"
-              name="description"
-              rows="4"
-              required
-            ></textarea>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit">Submit</button>
-            <button type="reset">Reset</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- Chatbot Widget -->
-    <div class="chatbot-container" id="chatbot">
-      <div class="chatbot-header">💬 Chatbot</div>
-      <div class="chatbot-messages" id="chatbot-messages"></div>
-      <div class="chatbot-input-area">
-        <input type="text" id="chatbot-input" placeholder="Ask a question..." />
-        <button id="chatbot-send">Send</button>
-      </div>
-    </div>
-
-    <!-- Floating Button -->
-    <button class="chatbot-toggle" id="chatbot-toggle">💬</button>
-
-    <!-- FOOTER -->
-    <footer>
-      <div class="container">
-        <div class="footer-grid">
-          <div>
-            <h4 style="color: var(--gold)">Rajvant Palace</h4>
-            <p style="opacity: 0.9">
+</div>
+<div class="chat-input">
+<input id="userInput" placeholder="Type your question..." type="text"/>
+<button onclick="sendMessage()">Send</button>
+</div>
+</div>
+<!-- FOOTER -->
+<!-- LIGHTBOX -->
+<div aria-hidden="true" class="lightbox" id="lightbox" role="dialog">
+<button aria-label="Close" class="lightbox-close" onclick="closeLightbox()">
+        ×
+      </button>
+<img alt="expanded photo" id="lightbox-img"/>
+</div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<!-- JS -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<h4 style="color: var(--gold)">Rajvant Palace</h4>
+<p style="opacity: 0.9">
               Rajvant Palace, Vijay Palace Compound, Rajpipla, Narmada District,
               Gujarat 393145.
-              <br />
-              <br />
-              Phone: +91 99258 30965,<br />
-              99131 76751,<br />
+              <br/>
+<br/>
+              Phone: +91 99258 30965,<br/>
+              99131 76751,<br/>
               96243 34350
-              <br />
-              <br />
+              <br/>
+<br/>
               Email: intrust@rajpiplaroyalmuseum.com
             </p>
-          </div>
-
-          <div>
-            <h5 style="color: var(--gold)">Quick Links</h5>
-            <div
-              style="
+</div>
+<div>
+<h5 style="color: var(--gold)">Quick Links</h5>
+<div style="
                 display: flex;
                 flex-direction: column;
                 gap: 8px;
                 margin-top: 8px;
-              "
-            >
-              <a href="#home" style="color: var(--ivory); text-decoration: none"
-                >Home</a
-              >
-              <a
-                href="#history"
-                style="color: var(--ivory); text-decoration: none"
-                >History</a
-              >
-              <a
-                href="#palace"
-                style="color: var(--ivory); text-decoration: none"
-                >Palace</a
-              >
-              <a
-                href="#contact"
-                style="color: var(--ivory); text-decoration: none"
-                >Contact</a
-              >
-              <a
-                href="feedback.html"
-                style="color: var(--ivory); text-decoration: none"
-                >Feedback</a
-              >
-            </div>
-          </div>
-
-          <div>
-            <h5 style="color: var(--gold)">Follow Us</h5>
-            <div class="socials" style="margin-top: 10px">
-              <a href="#" aria-label="Facebook"
-                ><i class="fa-brands fa-facebook-f"></i
-              ></a>
-              <a href="#" aria-label="Instagram"
-                ><i class="fa-brands fa-instagram"></i
-              ></a>
-              <a href="#" aria-label="Twitter"
-                ><i class="fa-brands fa-twitter"></i
-              ></a>
-              <a href="#" aria-label="YouTube"
-                ><i class="fa-brands fa-youtube"></i
-              ></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="copyright">
-          &copy; <span id="yearLabel">2024</span> Rajvant Palace. All rights
+              ">
+<a href="#home" style="color: var(--ivory); text-decoration: none">Home</a>
+<a href="#history" style="color: var(--ivory); text-decoration: none">History</a>
+<a href="#palace" style="color: var(--ivory); text-decoration: none">Palace</a>
+<a href="#contact" style="color: var(--ivory); text-decoration: none">Contact</a>
+<a href="{{ url_for('static', filename='feedback.html') }}" style="color: var(--ivory); text-decoration: none">Feedback</a>
+</div>
+</div>
+<div>
+<h5 style="color: var(--gold)">Follow Us</h5>
+<div class="socials" style="margin-top: 10px">
+<a aria-label="Facebook" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+<a aria-label="Instagram" href="#"><i class="fa-brands fa-instagram"></i></a>
+<a aria-label="Twitter" href="#"><i class="fa-brands fa-twitter"></i></a>
+<a aria-label="YouTube" href="#"><i class="fa-brands fa-youtube"></i></a>
+</div>
+</div>
+</div>
+<div class="copyright">
+          © <span id="yearLabel">2024</span> Rajvant Palace. All rights
           reserved.
         </div>
-      </div>
-    </footer>
-
-    <!-- LIGHTBOX -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true">
-      <button
-        class="lightbox-close"
-        aria-label="Close"
-        onclick="closeLightbox()"
-      >
-        &times;
-      </button>
-      <img id="lightbox-img" alt="expanded photo" />
-    </div>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-    <!-- JS -->
+</div>
+</footer>
     ,
     <script src="{{ url_for('static', filename='script.js') }}"></script>
-  </body>
+</body>
 </html>

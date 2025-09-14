@@ -89,5 +89,20 @@ def google_places():
         return jsonify({"error": str(e)}), 500
 
 
+@app.route("/gallery")
+def gallery():
+    return render_template("bolt/gallery.html") 
+
+
+@app.route("/login")
+def login():
+    return render_template("bolt/login.html")
+
+
+@app.route('/feedback')
+def feedback():
+    return render_template('bolt/feedback.html')
+
+
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=False)
