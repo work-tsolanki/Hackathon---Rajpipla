@@ -106,7 +106,7 @@ def GeminiAPITest():
         "contents": [
             {
                 "parts": [
-                    {"text": "I need help for Rajpipla Palace History"}
+                    {"text": "hii"}
                 ]
             }
         ]
@@ -125,4 +125,4 @@ def GeminiAPITest():
         reply = result["candidates"][0]["content"]["parts"][0]["text"]
         print("Model reply:", reply)
 
-GooglePlaceAPITest()
+GeminiAPITest()

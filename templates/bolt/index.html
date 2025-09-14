@@ -37,9 +37,9 @@
 <option value="gu">ગુજરાતી</option>
 </select>
 </div>
-<a href="{{ url_for('login') }}">
+<!-- <a href="{{ url_for('login') }}">
   <button class="btn">Login / Register</button>
-</a>
+</a> -->
 <button aria-label="Open menu" class="nav-toggle" id="nav-toggle">
 <span class="bar"></span><span class="bar"></span><span class="bar"></span>
 </button>
@@ -361,25 +361,33 @@
 </div>
 </div>
 </div>
+
 <!-- Popup Section -->
-<div class="popup" id="popup">
-<div class="popup-content">
-<span class="close" onclick="closePopup()">×</span>
-<h2 id="popup-title"></h2>
-<div class="popup-grid" id="popup-grid">
-<!-- Sub containers injected here -->
-</div>
-</div>
-</div>
-<!-- Detail Popup -->
-<div class="detail-popup" id="detail-popup">
-<div class="detail-content">
-<span class="close" onclick="closeDetailPopup()">×</span>
-<h2 id="detail-title"></h2>
-<img alt="" id="detail-img" src="" style="width: 100%; max-height: 300px; object-fit: cover"/>
-<p id="detail-description"></p>
-</div>
-</div>
+    <div id="popup" class="popup">
+      <div class="popup-content">
+        <span class="close" onclick="closePopup()">&times;</span>
+        <h2 id="popup-title"></h2>
+        <div class="popup-grid" id="popup-grid">
+          <!-- Sub containers injected here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Popup -->
+    <div id="detail-popup" class="detail-popup">
+      <div class="detail-content">
+        <span class="close" onclick="closeDetailPopup()">&times;</span>
+        <h2 id="detail-title"></h2>
+        <img
+          id="detail-img"
+          src=""
+          alt=""
+          style="width: 100%; max-height: 300px; object-fit: cover"
+        />
+        <p id="detail-description"></p>
+      </div>
+    </div>
+
 <!-- MUSEUM -->
 <section id="highlights-section" style="
         background: linear-gradient(180deg, transparent, var(--light-gold));
@@ -504,24 +512,26 @@
 </div>
 </section>
 <!-- Chatbot Widget -->
-<!-- Chat Toggle Button -->
-<div class="chat-toggle">💬</div>
-<!-- Chat Window -->
-<div class="chat-window" id="chatWindow">
-<div class="chat-header">
+
+    <!-- Chat Toggle Button -->
+    <div class="chat-toggle">💬</div>
+
+    <!-- Chat Window -->
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header">
         Rajpipla Palace Bot
-        <span class="chat-close" id="chatClose">×</span>
-</div>
-<div class="chat-messages" id="chatMessages">
-<div class="message bot">
+        <span class="chat-close" id="chatClose">&times;</span>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot">
           Hello! 👋 Ask me anything about Rajpipla Palace.
         </div>
-</div>
-<div class="chat-input">
-<input id="userInput" placeholder="Type your question..." type="text"/>
-<button onclick="sendMessage()">Send</button>
-</div>
-</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your question..." />
+        <button type="button" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
 <!-- FOOTER -->
 <!-- LIGHTBOX -->
 <div aria-hidden="true" class="lightbox" id="lightbox" role="dialog">
@@ -562,7 +572,7 @@
 <a href="#history" style="color: var(--ivory); text-decoration: none">History</a>
 <a href="#palace" style="color: var(--ivory); text-decoration: none">Palace</a>
 <a href="#contact" style="color: var(--ivory); text-decoration: none">Contact</a>
-<a href="{{ url_for('static', filename='feedback.html') }}" style="color: var(--ivory); text-decoration: none">Feedback</a>
+<a href="/feedback" style="color: var(--ivory); text-decoration: none">Feedback</a>
 </div>
 </div>
 <div>

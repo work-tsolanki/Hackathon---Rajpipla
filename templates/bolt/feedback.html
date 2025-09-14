@@ -310,9 +310,9 @@
 
         <a href="/gallery" data-translate="nav.feedback">Gallery</a>
         <a href="/feedback" data-translate="nav.contact">Feedback</a>
-        <a href="/login">
+        <!-- <a href="/login">
           <button class="btn">Login / Register</button>
-        </a>
+        </a> -->
       </div>
 
       <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
@@ -595,6 +595,8 @@
         URL.revokeObjectURL(url);
       });
 
+      
+
       // initialize
       renderEntries();
 
@@ -681,6 +683,7 @@
         { threshold: 0.12 }
       );
       appearEls.forEach((el) => io.observe(el));
+      
 
       /* CONTACT FORM (local simulation) */
       const contactForm = $("#contact-form");

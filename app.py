@@ -1,8 +1,10 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, request
 import requests
 from dotenv import load_dotenv
-import os
+import os, pymysql, boto3
 import json
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import text
 
 app = Flask(__name__)
 
@@ -103,6 +105,138 @@ def login():
 def feedback():
     return render_template('bolt/feedback.html')
 
+@app.route("/ask_gemini", methods=["POST"])
+def ask_gemini():
 
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+    GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+    data = request.get_json()
+    question = data.get("question", "")
+
+    # Build Gemini request payload
+    payload = {
+        "contents": [
+            {"parts": [{"text": question}]}
+        ]
+    }
+    headers = {
+        "Content-Type": "application/json",
+        "X-goog-api-key": GEMINI_API_KEY
+    }
+
+    try:
+        r = requests.post(GEMINI_URL, headers=headers, data=json.dumps(payload))
+        r.raise_for_status()
+        result = r.json()
+
+        # Extract the reply safely
+        reply_text = (
+            result.get("candidates", [{}])[0]
+                  .get("content", {})
+                  .get("parts", [{}])[0]
+                  .get("text", "Sorry, I couldn’t understand the response.")
+        )
+
+    except Exception as e:
+        print("Gemini error:", e)
+        reply_text = "Sorry, there was an error contacting Gemini 😔."
+
+    return jsonify({"reply": reply_text})
+
+# ---------------- AWS S3 Config ----------------
+s3 = boto3.client(
+    "s3",
+    aws_access_key_id=os.getenv("AWS_ACCESS_KEY_ID"),
+    aws_secret_access_key=os.getenv("AWS_SECRET_ACCESS_KEY"),
+    region_name="us-east-1"  
+)
+BUCKET = "rajpipla-userfeedback"   
+
+
+# ---------------- MySQL (Filess.io) Config ----------------
+# Example connection string:
+# mysql+pymysql://username:password@host:3306/databasename
+app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
+    "DATABASE_URL",
+    "mysql+pymysql://username:password@db.filess.io:3306/feedbackdb"
+)
+
+pymysql.install_as_MySQLdb()
+
+db = SQLAlchemy(app)
+
+@app.teardown_appcontext
+def shutdown_session(exception=None):
+    db.session.remove()
+
+# ---------------- Database Model ----------------
+class Feedback(db.Model):
+    __tablename__ = "feedback"
+
+    id = db.Column(db.String(64), primary_key=True)
+    title = db.Column(db.String(255), nullable=False)
+    description = db.Column(db.Text, nullable=False)
+    image_url = db.Column(db.String(500))
+
+# ---------------- API Routes ----------------
+
+# Upload feedback
+@app.route("/api/feedback", methods=["POST"])
+def upload_feedback():
+    title = request.form["title"]
+    desc = request.form["description"]
+    image = request.files.get("image")
+
+    image_url = None
+    if image:
+        key = f"feedback/{uuid.uuid4()}_{image.filename}"
+        s3.upload_fileobj(
+            image,
+            BUCKET,
+            key,
+            ExtraArgs={"ACL": "public-read"}  # makes file publicly accessible
+        )
+        image_url = f"https://{BUCKET}.s3.amazonaws.com/{key}"
+
+    fb = Feedback(id=str(uuid.uuid4()), title=title, description=desc, image_url=image_url)
+    db.session.add(fb)
+    db.session.commit()
+
+    return jsonify({
+        "id": fb.id,
+        "title": fb.title,
+        "description": fb.description,
+        "image_url": fb.image_url
+    })
+
+# Fetch all feedback
+@app.route("/api/feedback/list", methods=["GET"])
+def list_feedback():
+    feedbacks = Feedback.query.all()
+    return jsonify([
+        {
+            "id": f.id,
+            "title": f.title,
+            "description": f.description,
+            "image_url": f.image_url
+        } for f in feedbacks
+    ])
+
+# ---------------- Run ----------------
 if __name__ == "__main__":
-    app.run(debug=True, use_reloader=False)
+    with app.app_context():
+        try:
+            db.session.execute(text("""
+                CREATE TABLE IF NOT EXISTS feedback (
+                    id VARCHAR(64) PRIMARY KEY,
+                    title VARCHAR(255) NOT NULL,
+                    description TEXT NOT NULL,
+                    image_url VARCHAR(500)
+                )
+            """))
+            db.session.commit()
+            print("✅ Feedback table ready")
+        except Exception as e:
+            print("❌ Database connection failed:", e)
+            raise
+    app.run(debug=True)

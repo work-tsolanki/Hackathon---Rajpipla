@@ -294,33 +294,68 @@ const data = {
   ],
   festival: [
     {
-      title: "Navratri",
-      img: "https://via.placeholder.com/200x120?text=Navratri",
+      title: "Harshiddhi mata Temple",
+      img: "./images of content/shri-harsiddhi-mataji-mandir-at-rajpipla-iii.webp",
       desc: "The dance festival of Gujarat.",
-      details: "Navratri in Rajpipla is celebrated with Garba and festivities.",
-    },
-    {
-      title: "Diwali",
-      img: "https://via.placeholder.com/200x120?text=Diwali",
-      desc: "Festival of lights.",
       details:
-        "Diwali celebrations include lights, sweets, and community bonding.",
+        "harshidi mata temple in Rajpipla is celebrated with Garba and festivities.",
     },
   ],
   places: [
     {
-      title: "Rajvant Palace",
-      img: "https://via.placeholder.com/200x120?text=Rajvant+Palace",
+      title: "Zarwani Waterfalls:",
+      img: "./places to visit/Zarwani-waterfall.jpg",
       desc: "A royal heritage palace.",
       details:
-        "Rajvant Palace is a prime tourist attraction with historical significance.",
+        " Eco-tourism and trekking spot inside Shoolpaneshwar Sanctuary.",
     },
     {
-      title: "Shoolpaneshwar Wildlife Sanctuary",
-      img: "https://via.placeholder.com/200x120?text=Sanctuary",
+      title: "Junaraj (Old Capital):",
+      img: "./places to visit/junaraj.jpg",
+      desc: "A royal heritage palace.",
+      details: " Explore ruins of palaces and temples; great for treks",
+    },
+    {
+      title: "Karjan Dam:",
+      img: "./places to visit/karjanDam.jpg",
+      desc: "A royal heritage palace.",
+      details: " (~30 km) Ideal for scenic views, bird-watching, and picnics. ",
+    },
+    {
+      title: "Statue of Unity (Kevadia):",
+      img: "./places to visit/15-The-Statue-of-Unity-A-Tribute-to-Unity-and-Heritage.jpg",
       desc: "A natural retreat.",
-      details:
-        "The sanctuary offers lush forests, waterfalls, and wildlife sightings.",
+      details: " (~25 km) World’s tallest statue with multiple attractions. .",
+    },
+    {
+      title: "Karjan Dam:",
+      img: "./places to visit/narmadaGhat.png",
+      desc: "A natural retreat.",
+      details: "  (~30 km) Ideal for scenic views, bird-watching, and picnics.",
+    },
+    {
+      title: "Ninai Waterfall:",
+      img: "./places to visit/NinaiWaterfalls.jpg",
+      desc: "A natural retreat.",
+      details: " Less crowded waterfall for nature lovers and photographers.",
+    },
+    {
+      title: "Sardar Sarovar Dam: ",
+      img: "./places to visit/sardarSarovar.avif",
+      desc: "A natural retreat.",
+      details: "Engineering marvel near Statue of Unity. ",
+    },
+    {
+      title: "Shoolpaneshwar Wildlife Sanctuary: ",
+      img: "./places to visit/ShoolpaneshwarWildlife.jpg",
+      desc: "A natural retreat.",
+      details: "Home to leopards, sloth bears, hyenas, and bird species. ",
+    },
+    {
+      title: "Van Kavach Garden (Vadiya Palace Grounds):",
+      img: "./places to visit/vanKavach.jpg",
+      desc: "A natural retreat.",
+      details: "  Landscaped escape for family walks.",
     },
   ],
 };
@@ -510,6 +545,67 @@ function filterGallery(category) {
   });
 }
 
+//chat bot
+
+const toggleBtn = document.querySelector(".chat-toggle");
+const chatWindow = document.getElementById("chatWindow");
+const chatMessages = document.getElementById("chatMessages");
+const userInput = document.getElementById("userInput");
+const closeBtn = document.getElementById("chatClose");
+
+// Toggle open
+toggleBtn.addEventListener("click", () => {
+  chatWindow.style.display = "flex";
+});
+
+// Close button
+closeBtn.addEventListener("click", () => {
+  chatWindow.style.display = "none";
+});
+
+
+function addMessage(text, sender) {
+  const chatMessages = document.getElementById("chatMessages");
+  const msg = document.createElement("div");
+  msg.classList.add("message", sender);
+
+  // Replace *text* with <strong>text</strong>
+  const formattedText = text
+  .replace(/^\*\s+/gm, "• ") // Replace bullet markers
+  .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+  .replace(/\*(.*?)\*/g, "<strong>$1</strong>")
+  .replace(/\n/g, "<br>");
+
+  msg.innerHTML = formattedText; // Use innerHTML to render <strong>
+  chatMessages.appendChild(msg);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// 🔽 Your sendMessage function can now call addMessage safely
+async function sendMessage() {
+  console.log("SendMessage triggered"); // DEBUG
+  const userInput = document.getElementById("userInput");
+  const text = userInput.value.trim();
+  if (text === "") return;
+
+  addMessage(text, "user"); // ✅ Now works
+  userInput.value = "";
+
+  try {
+    const response = await fetch("/ask_gemini", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: text }),
+    });
+    console.log("Fetch sent");
+    const data = await response.json();
+    console.log("Response:", data);
+    addMessage(data.reply, "bot");
+  } catch (err) {
+    console.error("Fetch error:", err);
+    addMessage("Sorry, there was an error 😔", "bot");
+  }
+}
 /* Weather API Call */
 
 async function updateWeather() {
