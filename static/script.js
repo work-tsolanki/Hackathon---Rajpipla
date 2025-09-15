@@ -295,7 +295,7 @@ const data = {
   festival: [
     {
       title: "Harshiddhi mata Temple",
-      img: "./images of content/shri-harsiddhi-mataji-mandir-at-rajpipla-iii.webp",
+      img: "static/Images_of_content/shri-harsiddhi-mataji-mandir-at-rajpipla-iii.webp",
       desc: "The dance festival of Gujarat.",
       details:
         "harshidi mata temple in Rajpipla is celebrated with Garba and festivities.",
@@ -304,56 +304,56 @@ const data = {
   places: [
     {
       title: "Zarwani Waterfalls:",
-      img: "./places to visit/Zarwani-waterfall.jpg",
+      img: "static/places_to_visit/Zarwani-waterfall.jpg",
       desc: "A royal heritage palace.",
       details:
         " Eco-tourism and trekking spot inside Shoolpaneshwar Sanctuary.",
     },
     {
       title: "Junaraj (Old Capital):",
-      img: "./places to visit/junaraj.jpg",
+      img: "static/places_to_visit/junaraj.jpg",
       desc: "A royal heritage palace.",
       details: " Explore ruins of palaces and temples; great for treks",
     },
     {
       title: "Karjan Dam:",
-      img: "./places to visit/karjanDam.jpg",
+      img: "static/places_to_visit/karjanDam.jpg",
       desc: "A royal heritage palace.",
       details: " (~30 km) Ideal for scenic views, bird-watching, and picnics. ",
     },
     {
       title: "Statue of Unity (Kevadia):",
-      img: "./places to visit/15-The-Statue-of-Unity-A-Tribute-to-Unity-and-Heritage.jpg",
+      img: "static/places_to_visit/15-The-Statue-of-Unity-A-Tribute-to-Unity-and-Heritage.jpg",
       desc: "A natural retreat.",
       details: " (~25 km) World’s tallest statue with multiple attractions. .",
     },
     {
       title: "Karjan Dam:",
-      img: "./places to visit/narmadaGhat.png",
+      img: "static/places_to_visit/narmadaGhat.png",
       desc: "A natural retreat.",
       details: "  (~30 km) Ideal for scenic views, bird-watching, and picnics.",
     },
     {
       title: "Ninai Waterfall:",
-      img: "./places to visit/NinaiWaterfalls.jpg",
+      img: "static/places_to_visit/NinaiWaterfalls.jpg",
       desc: "A natural retreat.",
       details: " Less crowded waterfall for nature lovers and photographers.",
     },
     {
       title: "Sardar Sarovar Dam: ",
-      img: "./places to visit/sardarSarovar.avif",
+      img: "static/places_to_visit/sardarSarovar.avif",
       desc: "A natural retreat.",
       details: "Engineering marvel near Statue of Unity. ",
     },
     {
       title: "Shoolpaneshwar Wildlife Sanctuary: ",
-      img: "./places to visit/ShoolpaneshwarWildlife.jpg",
+      img: "static/places_to_visit/ShoolpaneshwarWildlife.jpg",
       desc: "A natural retreat.",
       details: "Home to leopards, sloth bears, hyenas, and bird species. ",
     },
     {
       title: "Van Kavach Garden (Vadiya Palace Grounds):",
-      img: "./places to visit/vanKavach.jpg",
+      img: "static/places_to_visit/vanKavach.jpg",
       desc: "A natural retreat.",
       details: "  Landscaped escape for family walks.",
     },
@@ -390,6 +390,44 @@ function openDetailPopup(item) {
 }
 
 function closeDetailPopup() {
+  document.getElementById("detail-popup").style.display = "none";
+}
+
+
+/*second card css */
+
+
+
+function openPopup1(type) {
+  document.getElementById("popup").style.display = "flex";
+  document.getElementById("popup-title").innerText =
+    type.charAt(0).toUpperCase() + type.slice(1);
+  const grid = document.getElementById("popup-grid");
+  grid.innerHTML = "";
+  data[type].forEach((item, index) => {
+    let div = document.createElement("div");
+    div.classList.add("sub-card");
+    div.innerHTML = `
+          <img src="${item.img}" alt="${item.title}">
+          <p>${item.title}<br><small>${item.desc}</small></p>
+        `;
+    div.onclick = () => openDetailPopup1(item);
+    grid.appendChild(div);
+  });
+}
+
+function closeDetailPopup1() {
+  document.getElementById("popup").style.display = "none";
+}
+
+function openDetailPopup1(item) {
+  document.getElementById("detail-popup").style.display = "flex";
+  document.getElementById("detail-title").innerText = item.title;
+  document.getElementById("detail-img").src = item.img;
+  document.getElementById("detail-description").innerText = item.details;
+}
+
+function closeDetailPopup1() {
   document.getElementById("detail-popup").style.display = "none";
 }
 
